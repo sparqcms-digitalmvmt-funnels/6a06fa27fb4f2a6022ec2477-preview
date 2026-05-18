@@ -1,0 +1,594 @@
+<!DOCTYPE html><html lang="en"><head><base href="/6a06fa27fb4f2a6022ec2477-preview/"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+  window.HEATMAP_CONTEXT = {
+    funnelId: "6a06fa27fb4f2a6022ec2477",
+    pageType: "Home",
+    pageName: "no"
+  };
+</script><script>/* >> Heatmap.com :: Snippet << */(function (h,e,a,t,m,ap) { (h._heatmap_paq = []).push([ 'setTrackerUrl', (h.heatUrl = e) + a]); h.hErrorLogs=h.hErrorLogs || []; ap=t.createElement('script');  ap.src=h.heatUrl+'preprocessor.min.js?sid='+m;  ap.defer=true; t.head.appendChild(ap); ['error', 'unhandledrejection'].forEach(function (ty) {     h.addEventListener(ty, function (et) { h.hErrorLogs.push({ type: ty, event: et }); }); });})(window,'https://dashboard.heatmap.com/','heatmap.php',document,5115);</script><meta name="description" content=""><title>no</title><link rel="icon" href="favicon.ico" type="image/x-icon"><script>
+sessionStorage.setItem("test", true);
+
+const ALLOWED_AFFILIATE_IDS = [];
+
+let nextPageSlug = null;
+
+function handleUrlParams(params) {
+  const specialParams = ["p_dc", "p_tenbucksoff", "p_freeship", "p_freegift"];
+  const allowedDcValues = ["5", "10", "15", "20", "25"];
+  const currentAffId = params.get("affid") || sessionStorage.getItem("affid");
+  const discountsAllowed =
+    ALLOWED_AFFILIATE_IDS.length === 0 ||
+    (currentAffId !== null && ALLOWED_AFFILIATE_IDS.includes(currentAffId));
+  if (!discountsAllowed) {
+    specialParams.forEach((key) => sessionStorage.removeItem(key));
+  }
+  params.forEach((value, key) => {
+    const paramKey = `p_${key}`;
+    if (specialParams.includes(paramKey)) {
+      if (!discountsAllowed) return;
+      if (paramKey === "p_dc" && !allowedDcValues.includes(value)) return;
+      sessionStorage.setItem(paramKey, value);
+    } else {
+      sessionStorage.setItem(key, value);
+    }
+  });
+}
+
+if (localStorage.getItem('sK_r')) {
+  const cr = JSON.parse(localStorage.getItem('sK_r'));
+  const normalizePath = (rawPath) => {
+    if (!rawPath) return '';
+    try {
+      let p = String(rawPath);
+      p = p.split('?')[0].split('#')[0];
+      p = p.replace(/\/+$/, '');
+      p = p.replace(/\/index.html$/, '');
+      p = p.replace(/^\/+/, ''); p = p.replace(/^6a06fa27fb4f2a6022ec2477-preview\/?/, '');
+      return p;
+    } catch (e) {
+      console.error('Error normalizing path', e);
+      return '';
+    }
+  };
+  const pathname = window.location.pathname;
+  const cp = normalizePath(pathname || '/');
+  let nr = cr.find((r) => r.page === cp);
+  if (nr) {
+    const urlParams = new URLSearchParams(window.location.search);
+    const baseNext = pathname.endsWith("/index.html") ? nr.next + "/index.html" : nr.next || '';
+    const withQuery = urlParams && urlParams.toString()
+      ? baseNext + '?' + urlParams.toString()
+      : baseNext;
+    nextPageSlug = withQuery && !withQuery.startsWith('/') ? '/6a06fa27fb4f2a6022ec2477-preview/' + withQuery : withQuery;
+
+    document.addEventListener("DOMContentLoaded", () => {
+      MVMT.init('6a06fa27fb4f2a6022ec2477', 'Home')
+      const ctaButtons = document.querySelectorAll("[data-cta-button]");
+      ctaButtons.forEach((button) => {
+        button.href = nextPageSlug;
+        button.addEventListener("click", (e) => {
+          e.preventDefault();
+          MVMT.track("CTA_CLICK", {
+            page: "no",
+            page_type: "Home",
+            page_url: window.location.href,
+          });
+          window.location.href = nextPageSlug;
+        });
+      });
+    });
+  }
+  
+}
+
+const route = async () => {
+  if (localStorage.getItem('sK_r')) return JSON.parse(localStorage.getItem('sK_r'));
+  const sessionId = MVMT.getSessionId() || localStorage.getItem("mvmt_session_id") || "";
+  const url = 'https://func-ab-test-events-staging-001.azurewebsites.net/api/checkRoute?id=6a06fa27fb4f2a6022ec2477&v=177910895530628&sessionId='+sessionId;
+  try {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error('Network response was not ok');
+    const data = await response.json();
+    localStorage.setItem('sK_r', JSON.stringify(data));
+    return data;
+  } catch (error) {
+    console.error('There was a problem with the fetch operation:', error);
+    throw error;
+  }
+}
+const nextPage = async () => {
+  let cr = await route();
+  if (!cr) throw new Error('Route not found');
+  const normalizePath = (rawPath) => {
+    if (!rawPath) return '';
+    try {
+      let p = String(rawPath);
+      p = p.split('?')[0].split('#')[0];
+      p = p.replace(/\/+$/, '');
+      p = p.replace(/\/index.html$/, '');
+      p = p.replace(/^\/+/, ''); p = p.replace(/^6a06fa27fb4f2a6022ec2477-preview\/?/, '');
+      return p;
+    } catch (e) {
+      console.error('Error normalizing path', e);
+      return '';
+    }
+  };
+  const pathname = window.location.pathname;
+  const cp = normalizePath(pathname || '/');
+  let nr = cr.find((r) => r.page === cp);
+  if (!nr) {
+    try {
+      localStorage.removeItem('sK_r');
+    } catch (e) {
+      // ignore storage errors
+    }
+    cr = await route();
+    if (!cr) return '';
+    nr = cr.find((r) => r.page === cp);
+  }
+  const urlParams = new URLSearchParams(window.location.search);
+  if (!nr) return '';
+  const baseNext = pathname.endsWith("/index.html") ? nr.next + "/index.html" : nr.next || '';
+  const withQuery = urlParams && urlParams.toString()
+    ? baseNext + '?' + urlParams.toString()
+    : baseNext;
+  const absolute = withQuery && !withQuery.startsWith('/') ? '/6a06fa27fb4f2a6022ec2477-preview/' + withQuery : withQuery;
+  return absolute;
+}
+const urlParams = new URLSearchParams(window.location.search);
+handleUrlParams(urlParams);
+
+document.addEventListener("DOMContentLoaded", () => {
+  document.addEventListener("click", (event) => {
+    const elementClasses = event.target.className;
+    const elementId = event.target.id;
+
+    const windowPosition = window.scrollY;
+    const windowWidth = window.innerWidth;
+    const windowHeight = window.innerHeight;
+    const elementPosition = event.clientX;
+    const elementTop = event.clientY;
+
+    MVMT.track("PAGE_CLICK", {
+      page: "no",
+      page_type: "Home",
+      page_url: window.location.href,
+      element_classes: elementClasses,
+      element_id: elementId,
+      window_position: windowPosition,
+      window_width: windowWidth,
+      window_height: windowHeight,
+      element_position: elementPosition,
+      element_top: elementTop,
+    });
+  });
+
+  const params = new URLSearchParams(window.location.search);
+  const elementsToHideSelectors = Array.from(params.entries()).reduce((selectors, [key, value]) => {
+      if (value === "n" || value === "none") {
+          selectors.push(`[data-url-param-${key}]`);
+      }
+      return selectors;
+  }, []);
+  if (elementsToHideSelectors.length) {
+      document.querySelectorAll(elementsToHideSelectors.join(",")).forEach(el => el.style.display = "none");
+  }
+  const topBanner = document.querySelector("[data-url-param-colorbanner]");
+  if (topBanner && params.has("colorbanner")) topBanner.style.backgroundColor = params.get("colorbanner") || "red";
+});
+
+const getGlobals = async () => {
+  const response = await fetch("https://stdigitalmvmtstaging001.blob.core.windows.net/globals/staging/default");
+  const data = await response.json();
+  return data;
+};
+
+document.addEventListener("DOMContentLoaded", async() => {
+
+  if (nextPageSlug === null || nextPageSlug.length === 0) {
+    nextPageSlug = await nextPage();
+    const ctaButtons = document.querySelectorAll("[data-cta-button]");
+    ctaButtons.forEach((button) => {
+      button.href = nextPageSlug;
+      button.addEventListener("click", (e) => {
+        e.preventDefault();
+        MVMT.track("CTA_CLICK", {
+          page: "no",
+          page_type: "Home",
+          page_url: window.location.href,
+        });
+        window.location.href = nextPageSlug;
+      });
+    });
+  }
+    
+  const globals = await getGlobals();
+  const globalAttribute = "data-holder-global"
+  const globalElements = document.querySelectorAll(`[${globalAttribute}]`);
+  if (globalElements) {
+    globalElements.forEach((element) => {
+      const data = globals[element.getAttribute(globalAttribute)];
+      element.innerText = data.label;
+      if (data.type === "url") {
+        element.href = data.src;
+      }
+    })
+  }
+
+  // Track all elements with data-sparqcms-component-id on page view
+  const sparqcmsComponentElements = document.querySelectorAll("[data-sparqcms-component-id]");
+  const componentIds = [];
+  sparqcmsComponentElements.forEach(element => {
+    componentIds.push(element.getAttribute("data-sparqcms-component-id"));
+  });
+  
+  if (componentIds.length > 0) {
+      MVMT.track("PAGE_VIEW_COMPONENTS", {
+      page: "no",
+      page_type: "Home",
+      page_url: window.location.href,
+      component_ids: componentIds
+    });
+  }
+});
+  
+  </script>
+<script>
+  const offerName = 'Vi-Shift';
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({
+    'event': 'pageView', 
+    'offer': 'Vi-Shift',
+    'customer_id':sessionStorage.getItem("customerId") || undefined,
+    'page':{
+      'type':'Home',
+      'isReload':performance.getEntriesByType("navigation")[0].type === "reload",
+      'isExclude':false
+    },
+    'experiment':{
+      'id':undefined,
+      'name':undefined,
+      'variation':undefined
+    }
+  });
+</script>
+  <link rel="stylesheet" href="styles/no.css" /><style>@layer imported{.red {
+  color: red;
+}}</style><style>@layer imported{.slider {
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.4);
+}
+
+.companies-list {
+  --width: 120px;
+  --height: 76px;
+}
+
+.companies-item {
+  width: var(--width);
+  height: var(--height);
+}
+
+@media only screen and (max-width: 640px) {
+  .slider {
+    overflow: hidden;
+  }
+
+  .companies-list {
+    min-width: calc(var(--width) * 7);
+  }
+
+  .companies-item {
+    position: absolute;
+    left: 100%;
+    animation-name: autoRun;
+    animation-timing-function: linear;
+    animation-duration: 10s;
+    animation-iteration-count: infinite;
+  }
+
+  .companies-item:nth-child(1) {
+    animation-delay: calc(10s / 7 * (7 - 1) * -1);
+  }
+  .companies-item:nth-child(2) {
+    animation-delay: calc(10s / 7 * (7 - 2) * -1);
+  }
+  .companies-item:nth-child(3) {
+    animation-delay: calc(10s / 7 * (7 - 3) * -1);
+  }
+  .companies-item:nth-child(4) {
+    animation-delay: calc(10s / 7 * (7 - 4) * -1);
+  }
+  .companies-item:nth-child(5) {
+    animation-delay: calc(10s / 7 * (7 - 5) * -1);
+  }
+  .companies-item:nth-child(6) {
+    animation-delay: calc(10s / 7 * (7 - 6) * -1);
+  }
+  .companies-item:nth-child(7) {
+    animation-delay: calc(10s / 7 * (7 - 7) * -1);
+  }
+}
+
+@keyframes autoRun {
+  to {
+    left: calc(-1 * var(--width));
+  }
+}}</style></head><body><div><div><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-a4oera c-46t6vk c-6s5fkd c1kzpo2 c-xempt3 cbuvhjn cbuk2vp"><div class="has-bg-image c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c-bvy04g ciusx6p cqb26y9 c-chr53o cnvgvs5 c-evftdq c-i9vfpo c7l9c6s c6yq6k4 c-1kh8qj c-6s5fkd c1kzpo2 c-xempt3 c-ehlcw8 c3erww5 c-ohjtqh ckyhy7i cbuk2vp cbuvhjn cicztj5"><div class="c-lc9846 c-oaxxat c-rri4mx cevei02 c-3n63zq c-46t6vk c-i9vfpo c-orcywl clecvim c-6s5fkd c1kzpo2 c-1kh8qj c-eq3qka c-e4pwfg cicztj5 ckyhy7i c-ohjtqh cbuvhjn cbuk2vp"><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c-5pdfmv c-3n63zq c-ix1u3y c-crbsvi ctduf03 cnvgvs5 cck0jdd cfoda6z c7e7cj7 cnkzvdv c-1vttgr c-1kh8qj c-q04frp c5ebccj c6tnw1b cuhz3h5 cbnkycv cicztj5"><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c-5pdfmv c-3n63zq cybkfeg c-l70gb cxmodm7 c-aop3ja c-b1u9qq c7e7cj7 c6tnw1b cuhz3h5"><span class="c-n92bdn c-l70gb c-lkq7ui c-jok80d">Lorem ipsum dolor</span><span class="c-n92bdn c-joiy1b">amet, consectetur elit</span><div class="c-lc9846 c-oaxxat c-rri4mx cevei02 c7l9c6s c-3n63zq c-orcywl c-lbx363 c-crbsvi c-aolwln c-b1r2t3 ctduf03 c-b8cuc4"><img src="assets/rating-star.svg" class="c-hi7sxz cjmgjye c-d7jzl0" loading="lazy"/><span class="c-n92bdn c-mtr8v cybl2dz c-jp5aks c8cprm">Rated Excellent Based on 3,758 Reviews</span></div></div><img src="assets/placeholder-1-1.webp" class="c-hi7sxz cjmgjye c-d7jzl0 c-o6hhdg c6yq6k4 c7e7cj7 c9dy187 c2uniw5 c-ehlcw8" loading="lazy"/><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c-5pdfmv c-3n63zq c-crbsvi ctduf03 c-k1hfkf c-7hadx2 c-xi84yw"><div class="c-lc9846 c-oaxxat c-rri4mx cevei02 c7l9c6s c-3n63zq c-orcywl c-lbx363 c-aolwln c-b1r2t3 c2u2kz6 c-lyy4od c-xi84yw c-4aoy6u"><img src="assets/green-checkbox-icon.webp" class="c-hi7sxz cjmgjye c-d7jzl0 c-w96iyh cb35syq c-4aoy6u" loading="lazy"/><span class="c-n92bdn cybjsex c-4aoy6u cnkzvdv c5ebccj c-jp5xkb">No cables needed, just instant connection</span></div><div class="c-lc9846 c-oaxxat c-rri4mx cevei02 c7l9c6s c-3n63zq c-orcywl c-lbx363 c-aolwln c-b1r2t3 c2u2kz6 c-lyy4od"><img src="assets/green-checkbox-icon.webp" class="c-hi7sxz cjmgjye c-d7jzl0 c-w96iyh cb35syq" loading="lazy"/><span class="c-n92bdn cybjsex c-jp5xkb">Fast and very stable wireless experience</span></div><div class="c-lc9846 c-oaxxat c-rri4mx cevei02 c7l9c6s c-3n63zq c-orcywl c-lbx363 c-aolwln c-b1r2t3 c2u2kz6 c-lyy4od"><img src="assets/green-checkbox-icon.webp" class="c-hi7sxz cjmgjye c-d7jzl0 c-w96iyh cb35syq" loading="lazy"/><span class="c-n92bdn cybjsex c-jp5xkb">Compact, portable, and durable design</span></div><div class="c-lc9846 c-oaxxat c-rri4mx cevei02 c7l9c6s c-3n63zq c-orcywl c-aolwln c-b1r2t3 c-lbx363 c2u2kz6 c-lyy4od"><img src="assets/green-checkbox-icon.webp" class="c-hi7sxz cjmgjye c-d7jzl0 c-w96iyh cb35syq" loading="lazy"/><span class="c-n92bdn cybjsex c-jp5xkb">Simple to use plug-and-play setup</span></div></div><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s cb78eza c-46t6vk c-i9vfpo c-evftdq c-mb5epe clprojh cmpe0u7 c-tkpjv2 c-aojzn2 c-b1p5ui c-cr6oza ctdziwb c-468i9h c9dy4xo"><span class="c-n92bdn c-d8btpc">“I’m no pro, but this welding tool kept hundreds in my pocket. Works great for weekend projects.”</span><div class="c-lc9846 c-oaxxat c-rri4mx cevei02 c7l9c6s c-3n63zq c-46t6vk c-evftdq cb447zj c-b1u9qq c-aop3ja"><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-a4oera c-46t6vk c-aop3ja c-crbsvi ctduf03 c-b1u9qq c-4au6wl"><img src="assets/person.png" class="c-i84cyo ciwjzxp c-d7jzl0 cmpe0u7" loading="lazy"/><img src="assets/checked.png" class="c-hi7sxz cjmgjye c-d7jzl0 ctfmc74 cn98rkd c-duvwc8" loading="lazy"/></div><span class="c-n92bdn c-d8btpc cxmodm7">Jessica M.&nbsp; / Verified Buyer</span><img src="assets/rating-star.svg" class="c-hi7sxz cjmgjye c-d7jzl0" loading="lazy"/></div></div><div class="c-lc9846 c-oaxxat cxpk1f6 c-rri4mx c7l9c6s cw8uyhy c-i9vfpo c-evftdq c7e7cj7 c-6s5fkd c1kzpo2 c-4aoy6u" data-sparqcms-component-id="198e7b00371621dd1e0b9ab"><button class="c-lc9846 c-oaxxat cevei02 c-rri4mx cekhueh c-jaytv5 c-sc1q4l cuo370x c-cgp2b4 cgt2htg cwzv3pd cey0ojg cwtbbi2 ch8wzy4 c-i9vfpo c-evftdq c7l9c6s c-4au6wl cixnl4f c-mb6oog cwspyg7 c-4aoy6u c8qawi cguwjkm cfms42u cai6sxh"><span class="c-mb8mk cey0ojg c-v947c4 cybkfeg cwzv3pd c-i9vfpo cgt2htg c-jp2qmo ctw5qkb cmmlwk5">ORDER NOW &amp; SAVE 50% 👉</span></button><div class="c-lc9846 c-oaxxat cevei02 c-rri4mx c7l9c6s c-aojzn2 c-b1p5ui c-mwb6z ckx6qpl cumyka9 c-chtp1s c-evftdq cvtftzx c-6s5fkd c1kzpo2 c-4aoy6u c8pped cf9qybc cfms42u"><img src="assets/pseudo.webp" alt="Image header" class="c-hu1iqn c6hn9im c-d7jzl0 c6yq6k4" id="1" loading="lazy"/><span class="c-fi10o0">Ships by 22nd December</span><span class="c-n92bdn c-d8btpc cvce7lq">&nbsp;| Stock Levels&nbsp;</span><div class="c-lc9846 c-oaxxat c-rri4mx cevei02 c7l9c6s c-3n63zq c-46t6vk c-aop3ja c-b1u9qq c-crbsvi ctduf03 crurv1u c-evftdq"><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-qg9kl0 c-46t6vk c-i9ribn ciuwukq c-aop3ja c-crbsvi ctduf03 c-b1u9qq"><span class="c-n92bdn c-d8btpc"><br></span></div><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-jefyi8 c-46t6vk c-i9ribn ciuwukq c-aop3ja c-crbsvi ctduf03 c-b1u9qq"><span class="c-n92bdn c-d8btpc"><br></span></div><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-jefyi8 c-46t6vk c-aop3ja c-b1u9qq c-crbsvi ctduf03 c-i9ribn ciuwukq"><span class="c-n92bdn c-d8btpc"><br></span></div><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-jefyi8 c-46t6vk c-b1u9qq c-aop3ja c-crbsvi ctduf03 c-i9ribn ciuwukq c-167ugi"><span class="c-n92bdn c-d8btpc"><br></span></div><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-jefyi8 c-46t6vk c-aop3ja c-b1u9qq c-crbsvi ctduf03 c-i9ribn ciuwukq"><span class="c-n92bdn c-d8btpc"><br></span></div></div><span class="c-fi10o0 c-7v3xdu cuvcl7j">LOW</span></div></div><div class="c-lc9846 c-oaxxat c-rri4mx cevei02 c7l9c6s c-3n63zq c-46t6vk c-i9vfpo c-hou3zo cb447zj"><img src="assets/placeholder-1-1.webp" class="c-i6gz6l ciy7dps c-d7jzl0" loading="lazy"/><img src="assets/placeholder-1-1.webp" class="c-i6gz6l ciy7dps c-d7jzl0" loading="lazy"/><img src="assets/placeholder-1-1.webp" class="c-i6gz6l ciy7dps c-d7jzl0" loading="lazy"/><img src="assets/1700039636627_1669808705_MONEY_BACK_GUARANTEE.png.png" class="c-i6gz6l ciy7dps c-d7jzl0" loading="lazy"/></div></div><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-3n63zq c-46t6vk c-ix1u3y c-468i9h c6tnw1b cfr8k07"><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-3n63zq c-46t6vk c-chr53o cwaztce c-i9vfpo c-evftdq c-xkt5xw c-a9qydz cdmzfcp"><img src="assets/placeholder-1-1.webp" class="c-i9vfpo cjmgjye cikos1j cdmzfcp" loading="lazy"/></div></div></div></div><div class="c-lc9846 c-oaxxat cxpk1f6 c-rri4mx c-evftdq c7l9c6s c-3n4ynq c-crbsvi ctduf03 c-aop3ja c-b1u9qq c-i9vfpo c-6s5fkd c1kzpo2 cbup6rx c6tnw1b"><div class="slider c-lc9846 c-oaxxat cevei02 c-rri4mx c-sx1vvb c7l9c6s cf1ehsn crl30z5 cwt7hkw cik6sgi c-l5ie0f c-i9vfpo c-mb6oog cfvw2cb c-7almvf c-o5qdru cb3kfe6 c-d8btpc c-b1rpsm c-aomjl6 co7bnzc c7e7cj7 c50cs8v cxcxrm9 c-gosav8 c-4aoy6u cn0j7ap cy3up1g cq341an c-rf085e cw9bka0"><div class="companies-list c-lc9846 c-oaxxat cevei02 c-rri4mx c-hou3zo c7l9c6s c5247qp cik6sgi c-jcm7n8 c-sdp3wo c-l5ie0f cnkzvdv c-tqu0hl c7e7cj7 c-drxck4 c-xelfu1 c-kiw5f7"><div class="companies-item c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-3n63zq c-46t6vk c-aop3ja c-b1u9qq c-crbsvi ctduf03 c-evftdq cnkzvdv csns6cz cfmkgeo"><img src="assets/abc-logo.webp" alt="Image header" class="c-hi7sxz ciusx6p c-d7jzl0 cmpwb1e cx8yn36 c-ego9me" id="1" loading="lazy"/></div><div class="companies-item c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-3n63zq c-46t6vk c-aop3ja c-b1u9qq c-crbsvi ctduf03 c-evftdq csns6cz cfmkgeo"><img src="assets/cbs-logo.webp" alt="Image header" class="c-i9vfpo cjmgjye c-d7jzl0 cmpwb1e c6yq6k4 c7e7cj7" id="1" loading="lazy"/></div><div class="companies-item c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-3n63zq c-46t6vk c-aop3ja c-crbsvi c-b1u9qq ctduf03 c-evftdq csns6cz cfmkgeo"><img src="assets/usa-today-logo.webp" alt="Image header" class="c-hi7sxz ciusx6p c-d7jzl0 cmpwb1e c6yq6k4" id="1" loading="lazy"/></div><div class="companies-item c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-3n63zq c-46t6vk c-aop3ja c-crbsvi ctduf03 c-b1u9qq c-evftdq csns6cz cfmkgeo"><img src="assets/today-logo.webp" alt="Image header" class="c-ix0k4w cjmgjye c-d7jzl0 cmpwb1e c6yq6k4 cn0j7ap" id="1" loading="lazy"/></div><div class="companies-item c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-3n63zq c-46t6vk c-aop3ja c-b1u9qq c-crbsvi ctduf03 c-evftdq cfms42u csns6cz cfmkgeo"><img src="assets/digital-journal-logo.webp" alt="Image header" class="c-i9vfpo cjmgjye c-d7jzl0 cmpwb1e c6yq6k4 c7e7cj7" id="1" loading="lazy"/></div><div class="companies-item c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-3n63zq c-46t6vk c-aop3ja c-b1u9qq c-crbsvi ctduf03 c-evftdq csns6cz cfmkgeo"><img src="assets/fox-news-logo.webp" alt="Image header" class="c-hi7sxz c-qvt7of c-d7jzl0 cmpwb1e c6yq6k4 cx8yn36 c-b11y76" id="1" loading="lazy"/></div><div class="companies-item c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-3n63zq c-46t6vk c-aop3ja c-b1u9qq c-crbsvi ctduf03 c-evftdq cfms42u csns6cz cfmkgeo"><img src="assets/nbc-logo.webp" alt="Image header" class="c-hi7sxz ciusx6p c-d7jzl0 cmpwb1e c6yq6k4 cx8yn36 c-ehlcw8" id="1" loading="lazy"/></div></div></div></div><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-a4oera c-46t6vk"><div class="c-lc9846 c-oaxxat cxpk1f6 c-rri4mx c-evftdq c-5pdfmv"><span class="c-taweo c-la7dy c-n92bdn c-i9vfpo c-9n9du0 cblmt4n">Introduction</span><span class="c-n92bdn c-mb8mk c-i9vfpo cybjsex c-obno21 cblm654">Lorem ipsum dolor sit amet, consectetur adipiscing elittempor&nbsp;</span></div><div class="c-lc9846 c-oaxxat c-rri4mx c-evftdq c7l9c6s cb447zj cevei02 c-ix0k4w c7e7cj7 c-raas7n cuhz3h5 cqclhm1 c6tnw1b"><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-a4oera c-46t6vk c-ix2b5x c-aop3ja c-b1u9qq c-crbsvi ctduf03 c7e7cj7 c6tnw1b"><img src="assets/placeholder-1-1.webp" alt="Image header" class="c-iwza5u c-qvt7of c-d7jzl0 c-9sljs7 cmpwjgi cx8yn36 c7e7cj7 c-4yxq9s c-axgi7v cqclhm1 c6tnw1b cdhafj2" id="1" loading="lazy"/></div><div class="c-lc9846 c-oaxxat cxpk1f6 c-rri4mx c7l9c6s cwt7hkw c1uyk8l c-jpgxsh c-mb6oog c-evftdq c-aop3ja c-b1u9qq c-ix2b5x cb4o0kw c-vlvq64 c7e7cj7 cqclhmw c6tnw1b c-voes68"><span class="c-n92bdn c-d8btpc c8cprm c-pjkjiq">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad</span><span class="c-n92bdn c-d8btpc c8cprm c-pjkjiq">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip</span><span class="c-n92bdn c-d8btpc c8cprm c-pjkjiq">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim</span></div></div></div><div class="c-lc9846 c-oaxxat cxpk1f6 c-rri4mx c-evftdq c-3n4ynq c-d8btpc c-asyhso"><div class="c-lc9846 c-oaxxat cxpk1f6 c-rri4mx c7l9c6s c-mb4rpv c1uyk8l c-jpgxsh cwt7hkw cel95t7 cqclhmw"><span class="c-taweo cxmodm7 c-la7dy c-jokuzw cjz719g ckjpis9 c-v258an">Benefits</span><span class="c-n92bdn c-o6hhdg c-jp2qmo cjz719g c6yq6k4 cblmt4n"><span style="font-size: 18px; text-align: start;">Monitor heart rate, calories burned, and activity levels to optimize&nbsp;</span></span><span class="c-n92bdn c-o6hhdg c-jp2qmo c8cprm c-468i9h">prevent injuries, and achieve your fitness goals faster.</span><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c-5pdfmv c-3n63zq c-aop3ja c-b1u9qq ctduf03 c-crbsvi"><span class="c-mb8mk c-468i9h"><span style="font-size: 20px; font-weight: 600; text-align: center;">Lorem ipsum dolor sit amet, consectetur adipiscing elittempor</span></span></div></div><div class="c-lc9846 c-oaxxat c-rri4mx c7y4ib6 c-evftdq c7l9c6s c-k1hfkf c-raas7n c-d6dh92"><div class="c-lc9846 c-oaxxat cxpk1f6 c-rri4mx c-evftdq c-5pdfmv cb447zj c-ix1u3y c7e7cj7 cqclhmw c6tnw1b"><span class="c-taweo c-lsq09 cmyac1f c-jokuzw">Benefit 1</span><span class="cmyac1f c-d8btpc c-mdsko c-jp40lq c8cprm c-4aoy6u c4c5p2s">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</span></div><img src="assets/placeholder-1-1.webp" alt="Image header" class="c2xm6av c-91yqvx c-d7jzl0 cmpx6g1 c-9sljs7 c9wf4dc c-4aoy6u cel95t7 c6tnw1b" id="1" loading="lazy"/></div><div class="c-lc9846 c-oaxxat cevei02 c-rri4mx c-evftdq c7l9c6s c7y4ib6 c-d6dh92"><img src="assets/placeholder-1-1.webp" alt="Image header" class="c2bu0h1 c-91yqvx c-d7jzl0 cmpx6g1 c-9sljs7 c9wf4dc c-litkn6 c6tnw1b" id="1" loading="lazy"/><div class="c-lc9846 c-oaxxat cxpk1f6 c-rri4mx c-5pdfmv c-mb4rpv c1uyk8l c-jpgxsh c-evftdq c-ix1u3y c-vlvq64 c7e7cj7 cqclhmw c6tnw1b"><span class="c-taweo c-ltzzb cxmodm7 c-jokuzw">Benefit 2</span><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-3n63zq c-aojzn2 c-b1u9qq c-crbsvi c-xi84yw c4c5p2s"><span class="cmyac1f c-mdsko c8cprm c-468i9h">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.&nbsp;</span><span class="c-n92bdn c-o6hhdg c-jp40lq c8cprm c6yq6k4">Track your stress by monitoring heart rate variability to spot patterns</span><span class="c-n92bdn c-o6hhdg c-jp40lq c6yq6k4 c8cprm">patterns and triggers. Use stress-reducing techniques to boost&nbsp;your mental&nbsp;health&nbsp;and</span><span class="c-n92bdn c-o6hhdg c-jp2qmo c8cprm">well-being.</span></div></div></div><div class="c-lc9846 c-oaxxat cevei02 c-rri4mx c-evftdq c7l9c6s c7y4ib6 c-k1hfkf c-raas7n c-d6dh92"><div class="c-lc9846 c-oaxxat cxpk1f6 c-rri4mx c-mb4rpv c1uyk8l c-5pdfmv c-jpgxsh c-evftdq cb447zj c-ix1u3y c-k1hfkf c-vlvq64 c7e7cj7 cqclhmw c6tnw1b"><span class="c-taweo c-lsq09 cxmodm7 c-jokuzw">Benefit 3</span><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-3n63zq c-aop3ja c-crbsvi ctduf03 c-b1u9qq c4c5p2s"><span class="c-mdsko c8cprm c-468i9h">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</span><span class="c-n92bdn c-o6hhdg c8cprm c-jp40lq c6yq6k4">For women, understanding and tracking menstrual cycle is crucial. Monitor&nbsp;</span><span class="c-n92bdn c-o6hhdg c-jp40lq c8cprm c6yq6k4">cycle patterns, ovulation, and other reproductive health&nbsp;indicators to</span><span class="c-n92bdn c-o6hhdg c-jp40lq c8cprm c6yq6k4">optimize comfortability and minimize pain.</span></div></div><img src="assets/placeholder-1-1.webp" alt="Image header" class="c2bu0h1 c-91yqvx c-d7jzl0 c-9sljs7 cmpx6g1 c9wf4dc c6tnw1b" id="1" loading="lazy"/></div><div class="c-lc9846 c-oaxxat cevei02 c-rri4mx c-evftdq c7l9c6s c7y4ib6 c6tnw1b c-d6dh92" data-sparqcms-component-id="198e2e9fc0eaedf477306ed"><img src="assets/placeholder-1-1.webp" alt="Image header" class="c2bu0h1 c-91yqvx c-d7jzl0 c-9sljs7 cmpx6g1 c9wf4dc c6tnw1b" id="1" loading="lazy"/><div class="c-lc9846 c-oaxxat cxpk1f6 c-rri4mx c-5pdfmv c-mb4rpv c1uyk8l c-jpgxsh c-evftdq cb447zj c-ix1u3y c-vlvq64 c7e7cj7 cqclhmw c6tnw1b"><span class="c-taweo c-ltzzb cxmodm7 c-jokuzw">Benefit 4</span><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-3n63zq c-aop3ja c-crbsvi ctduf03 c-b1u9qq c-xi84yw c4c5p2s"><span class="c-msh9t c-468i9h"><span style="font-size: 20px;">Lorem ipsum dolor sit amet, consectetur adipiscing&nbsp;</span><span style="font-size: 20px;">elit, sed do eiusmod tempor incididunt ut labore et&nbsp;</span><span style="font-size: 20px;">dolore magna aliqua.&nbsp;</span></span><span class="c-n92bdn c-o6hhdg c-jp40lq c8cprm c6yq6k4">Sharing valuable data with your healthcare provider can help&nbsp;with diagnosis,&nbsp;</span><span class="c-n92bdn c-o6hhdg c-jp40lq c8cprm c6yq6k4">treatment plans and creating preventative measures,&nbsp;&nbsp;giving you the</span><span class="c-n92bdn c-o6hhdg c-jp40lq c8cprm c6yq6k4">best quality of life possible.</span></div></div></div><div class="c-lc9846 c-oaxxat cevei02 c-rri4mx c-evftdq c7l9c6s c7y4ib6 c6tnw1b c-d6dh92" data-sparqcms-component-id="198e2e9fc0eaedf477306ed"><div class="c-lc9846 c-oaxxat cxpk1f6 c-rri4mx c-5pdfmv c-mb4rpv c1uyk8l c-jpgxsh c-evftdq cb447zj c-ix1u3y c-vlvq64 c7e7cj7 cqclhmw c6tnw1b"><span class="c-taweo c-ltzzb cxmodm7 c-jokuzw">Benefit 5</span><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-3n63zq c-b1u9qq c-aop3ja c-crbsvi ctduf03 c-xi84yw c4c5p2s"><span class="c-msh9t c-468i9h"><span style="font-size: 20px;">Lorem ipsum dolor sit amet, consectetur adipiscing&nbsp;</span><span style="font-size: 20px;">elit, sed do eiusmod tempor incididunt ut labore et&nbsp;</span><span style="font-size: 20px;">dolore magna aliqua.&nbsp;</span></span><span class="c-n92bdn c-o6hhdg c-jp40lq c8cprm c6yq6k4">Sharing valuable data with your healthcare provider can help&nbsp;with diagnosis,&nbsp;</span><span class="c-n92bdn c-o6hhdg c-jp40lq c8cprm c6yq6k4">treatment plans and creating preventative measures,&nbsp;&nbsp;giving you the</span><span class="c-n92bdn c-o6hhdg c-jp40lq c8cprm c6yq6k4">best quality of life possible.</span></div></div><img src="assets/placeholder-1-1.webp" alt="Image header" class="c2bu0h1 c-91yqvx c-d7jzl0 cmpx6g1 c-9sljs7 c9wf4dc c6tnw1b" id="1" loading="lazy"/></div><div class="c-lc9846 c-oaxxat cxpk1f6 c-rri4mx c7l9c6s cw8uyhy c7e7cj7 c-6s5fkd c1kzpo2 c-4aoy6u" data-sparqcms-component-id="198e7b00371621dd1e0b9ab"><button class="c-lc9846 c-oaxxat cevei02 c-rri4mx cekhueh c-jaytv5 c-sc1q4l cuo370x c-cgp2b4 cgt2htg cwzv3pd cey0ojg cwtbbi2 ch8wzy4 c-i9vfpo c-evftdq c7l9c6s c-4au6wl cixnl4f c-mb6oog cwspyg7 c-4aoy6u c7e7cj7 cguwjkm cfms42u cai6sxh"><span class="c-mb8mk cey0ojg c-v947c4 cybkfeg cwzv3pd c-i9vfpo cgt2htg c-jp2qmo ctw5qkb cmmlwk5">ORDER NOW &amp; SAVE 50% 👉</span></button><div class="c-lc9846 c-oaxxat cevei02 c-rri4mx c7l9c6s c-aojzn2 c-b1p5ui c-mwb6z ckx6qpl cumyka9 c-chtp1s c-evftdq cvtftzx c-6s5fkd c1kzpo2 c-4aoy6u cf9qybc cfms42u cc325bb"><img src="assets/pseudo.webp" alt="Image header" class="c-hu1iqn c6hn9im c-d7jzl0 c6yq6k4" id="1" loading="lazy"/><span class="c-fi10o0">Ships by 22nd December</span><span class="c-n92bdn c-d8btpc">&nbsp;| Stock Levels&nbsp;</span><div class="c-lc9846 c-oaxxat c-rri4mx cevei02 c7l9c6s c-3n63zq c-46t6vk c-aop3ja c-b1u9qq c-crbsvi ctduf03 crurv1u c-evftdq"><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-qg9kl0 c-46t6vk c-i9ribn ciuwukq c-aop3ja c-crbsvi ctduf03 c-b1u9qq"><span class="c-n92bdn c-d8btpc"><br></span></div><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-jefyi8 c-46t6vk c-i9ribn ciuwukq c-aop3ja c-crbsvi ctduf03 c-b1u9qq"><span class="c-n92bdn c-d8btpc"><br></span></div><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-jefyi8 c-46t6vk c-aop3ja c-b1u9qq c-crbsvi ctduf03 c-i9ribn ciuwukq"><span class="c-n92bdn c-d8btpc"><br></span></div><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-jefyi8 c-46t6vk c-b1u9qq c-aop3ja c-crbsvi ctduf03 c-i9ribn ciuwukq c-167ugi"><span class="c-n92bdn c-d8btpc"><br></span></div><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-jefyi8 c-46t6vk c-aop3ja c-b1u9qq c-crbsvi ctduf03 c-i9ribn ciuwukq"><span class="c-n92bdn c-d8btpc"><br></span></div></div><span class="c-fi10o0 c-7v3xdu">LOW</span></div></div></div><div class="c-lc9846 c-oaxxat cxpk1f6 c-rri4mx c-evftdq cb3kfe6 c-3n4ynq c-aop3ja c-b1u9qq c-crbsvi ctduf03 c49eq3z c-6s5fkd c-1vttgr c-raas7n cc325bb cuhz3h5 c3ov9m3 cbummtt c-4tzle5"><div id="features" class="c-lc9846 c-oaxxat cxpk1f6 c-rri4mx c-3n4ynq c-d8btpc c-b1u9qq c-aop3ja"><div class="c-lc9846 c-oaxxat cxpk1f6 c-rri4mx c-evftdq c-5pdfmv c-b1u9qq c-aop3ja c-t2rcvx cblm654"><span class="c-taweo c-la7dy c-n92bdn c-i9vfpo c-9n9du0 cblmt4n c-v1lfpa">Product Highlights</span><span class="c-mb8mk c-i9vfpo c-n92bdn cybkfeg c-joo1xj cbllj5l c-v258an"><span style="font-size: 26.1px;">Lorem ipsum dolor sit amet, consectetur adipiscing elittempor</span></span></div></div><div class="c-lc9846 c-oaxxat c-rri4mx cevei02 c7l9c6s c-a4oera c-46t6vk c-evftdq cck0jdd c-aop3ja c-raas7n c6tnw1b"><div class="c-lc9846 c-oaxxat cxpk1f6 c-rri4mx c-crbsvi ctduf03 c-vlvq64 c-kixfe9 cqclhmw"><div class="c-lc9846 c-oaxxat cevei02 c-rri4mx c-orcywl cilu68l"><img src="assets/heart-with-pulse-icon.webp" alt="Image header" class="c-d7jzl0 c-i8qh31 civxvtc" id="1" loading="lazy"/><span class="c9uucxs c-taweo c-uau1d6 c-fi10o0 c-jp3dm7">Lorem ipsum dolor sit amet</span></div><span class="c2z6uon c-gc0bdb c-gor0w6">Lorem ipsum dolor sit amet, consectetur <br>adipiscing elit, sed do eiusmod tempor <br>incididunt ut labore et dolore magna aliqua. <br>Ut enim ad</span><div class="c-lc9846 c-oaxxat cevei02 c-rri4mx cpf4zja c-orcywl c7l9c6s c-fkrzmt cilu68l"><img src="assets/wake-up-icon.webp" alt="Image header" class="c-i8qh31 civxvtc c-d7jzl0" id="1" loading="lazy"/><span class="c-taweo c-mdsko cou37w3 cimxrfb c-fkrzmt c-jp3dm7"><span style="color: rgb(30, 30, 30);">Lorem ipsum dolor sit amet</span></span></div><span class="c2yn23a c-gor0w6">Lorem ipsum dolor sit amet, consectetur<br style="--tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-position: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: rgb(59 130 246/0.5); --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw-contain-layout: ; --tw-contain-paint: ; --tw-contain-style: ; border-color: rgb(38, 38, 38);">adipiscing elit, sed do eiusmod tempor<br style="--tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-position: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: rgb(59 130 246/0.5); --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw-contain-layout: ; --tw-contain-paint: ; --tw-contain-style: ; border-color: rgb(38, 38, 38);">incididunt ut labore et dolore magna aliqua.<br style="--tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-position: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: rgb(59 130 246/0.5); --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw-contain-layout: ; --tw-contain-paint: ; --tw-contain-style: ; border-color: rgb(38, 38, 38);">Ut enim ad</span><div class="c-lc9846 c-oaxxat cevei02 c-rri4mx cpf4zja c-orcywl c7l9c6s c-fkrzmt cilu68l"><img src="assets/mental-health-icon.webp" alt="Image header" class="c-i8qh31 civxvtc c-d7jzl0" id="1" loading="lazy"/><span class="cou37w3 c-taweo c-mdsko cimxrfb c-jp3dm7"><span style="color: rgb(30, 30, 30);">Lorem ipsum dolor sit amet</span></span></div><span class="c2yn23a c-gor0w6">Lorem ipsum dolor sit amet, consectetur<br style="--tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-position: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: rgb(59 130 246/0.5); --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw-contain-layout: ; --tw-contain-paint: ; --tw-contain-style: ; border-color: rgb(38, 38, 38);">adipiscing elit, sed do eiusmod tempor<br style="--tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-position: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: rgb(59 130 246/0.5); --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw-contain-layout: ; --tw-contain-paint: ; --tw-contain-style: ; border-color: rgb(38, 38, 38);">incididunt ut labore et dolore magna aliqua.<br style="--tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-position: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: rgb(59 130 246/0.5); --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw-contain-layout: ; --tw-contain-paint: ; --tw-contain-style: ; border-color: rgb(38, 38, 38);">Ut enim ad</span></div><div class="c-lc9846 c-oaxxat cxpk1f6 c-rri4mx c-evftdq c7l9c6s c-vlvq6z c-xejivg c-kiu8gm c-6s28mq c1l2wlp cqclhm1 c6tnw1b"><img src="assets/placeholder-1-1.webp" alt="Image header" class="c-pw0arc chv7hgb c-d7jzl0 c-9sljs7 c-4yv6bo c-ak5m21 c7e7cj7 cx8yn36" id="1" loading="lazy"/></div><div class="c-lc9846 c-oaxxat cxpk1f6 c-rri4mx c-crbsvi ctduf03 cg1kped c-vlvq59 c-xejivg cqclhnr"><div class="c-lc9846 c-oaxxat cevei02 c-rri4mx c-orcywl c7l9c6s cilu68l"><img src="assets/biceps-icon.webp" alt="Image header" class="c-i8qh31 civxvtc c-d7jzl0" id="1" loading="lazy"/><span class="cimxrfb c-taweo c-mdsko cotk2a9 czcdggf"><span style="color: rgb(30, 30, 30);">Lorem ipsum dolor sit amet</span></span></div><span class="c5veubo c-gor0w6 c2yn23a">Lorem ipsum dolor sit amet, consectetur<br style="--tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-position: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: rgb(59 130 246/0.5); --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw-contain-layout: ; --tw-contain-paint: ; --tw-contain-style: ; border-color: rgb(38, 38, 38);">adipiscing elit, sed do eiusmod tempor<br style="--tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-position: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: rgb(59 130 246/0.5); --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw-contain-layout: ; --tw-contain-paint: ; --tw-contain-style: ; border-color: rgb(38, 38, 38);">incididunt ut labore et dolore magna aliqua.<br style="--tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-position: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: rgb(59 130 246/0.5); --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw-contain-layout: ; --tw-contain-paint: ; --tw-contain-style: ; border-color: rgb(38, 38, 38);">Ut enim ad</span><div class="c-lc9846 c-oaxxat cevei02 c-rri4mx cpf4zja c-orcywl c7l9c6s c-fkrzmt cilu68l"><img src="assets/winner-icon.webp" alt="Image header" class="c-i8qh31 civxvtc c-d7jzl0" id="1" loading="lazy"/><span class="cimxrfb c-taweo c-mdsko cotk2a9 c-jp3dm7"><span style="color: rgb(30, 30, 30);">Lorem ipsum dolor sit amet</span></span></div><span class="c-kiroii c-gor0w6">Lorem ipsum dolor sit amet, consectetur<br style="--tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-position: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: rgb(59 130 246/0.5); --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw-contain-layout: ; --tw-contain-paint: ; --tw-contain-style: ; border-color: rgb(38, 38, 38);">adipiscing elit, sed do eiusmod tempor<br style="--tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-position: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: rgb(59 130 246/0.5); --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw-contain-layout: ; --tw-contain-paint: ; --tw-contain-style: ; border-color: rgb(38, 38, 38);">incididunt ut labore et dolore magna aliqua.<br style="--tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-position: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: rgb(59 130 246/0.5); --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw-contain-layout: ; --tw-contain-paint: ; --tw-contain-style: ; border-color: rgb(38, 38, 38);">Ut enim ad</span><div class="c-lc9846 c-oaxxat cevei02 c-rri4mx cpf4zja c-orcywl c7l9c6s cilu68l c-ycda8e"><img src="assets/medical-doctor-icon.webp" alt="Image header" class="c-i8qh31 civxvtc c-d7jzl0" id="1" loading="lazy"/><span class="cimxrfb c-taweo c-mdsko cotk2a9 czcdggf"><span style="color: rgb(30, 30, 30);">Lorem ipsum dolor sit amet</span></span></div><span class="c-gor0w6 c2yn23a">Lorem ipsum dolor sit amet, consectetur<br style="--tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-position: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: rgb(59 130 246/0.5); --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw-contain-layout: ; --tw-contain-paint: ; --tw-contain-style: ; border-color: rgb(38, 38, 38);">adipiscing elit, sed do eiusmod tempor<br style="--tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-position: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: rgb(59 130 246/0.5); --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw-contain-layout: ; --tw-contain-paint: ; --tw-contain-style: ; border-color: rgb(38, 38, 38);">incididunt ut labore et dolore magna aliqua.<br style="--tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-position: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: rgb(59 130 246/0.5); --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw-contain-layout: ; --tw-contain-paint: ; --tw-contain-style: ; border-color: rgb(38, 38, 38);">Ut enim ad</span></div></div><div class="c-lc9846 c-oaxxat cxpk1f6 c-rri4mx c7l9c6s cw8uyhy c-aop3ja c-b1u9qq c7e7cj7 c-6s5fkd c1kzpo2 c-4aoy6u" data-sparqcms-component-id="198e7b00371621dd1e0b9ab"><button class="c-lc9846 c-oaxxat cevei02 c-rri4mx cekhueh c-jaytv5 c-sc1q4l cuo370x c-cgp2b4 cgt2htg cwzv3pd cey0ojg cwtbbi2 ch8wzy4 c-i9vfpo c-evftdq c7l9c6s c-4au6wl cixnl4f c-mb6oog cwspyg7 c-4aoy6u c8qawi cguwjkm cfms42u cai6sxh"><span class="c-mb8mk cey0ojg c-v947c4 cybkfeg cwzv3pd c-i9vfpo cgt2htg c-jp2qmo ctw70jd cmmlwk5">ORDER NOW &amp; SAVE 50% 👉</span></button><div class="c-lc9846 c-oaxxat cevei02 c-rri4mx c7l9c6s c-aojzn2 c-b1p5ui c-mwb6z ckx6qpl cumyka9 c-chtp1s c-evftdq cvtftzx c-6s5fkd c1kzpo2 c-4aoy6u c2z6uon cf9qybc cfms42u cc325bb"><img src="assets/pseudo.webp" alt="Image header" class="c-hu1iqn c6hn9im c-d7jzl0 c6yq6k4" id="1" loading="lazy"/><span class="c-fi10o0">Ships by 22nd December</span><span class="c-n92bdn c-d8btpc">&nbsp;| Stock Levels&nbsp;</span><div class="c-lc9846 c-oaxxat c-rri4mx cevei02 c7l9c6s c-3n63zq c-46t6vk c-aop3ja c-b1u9qq c-crbsvi ctduf03 crurv1u c-evftdq"><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-qg9kl0 c-46t6vk c-i9ribn ciuwukq c-aop3ja c-crbsvi ctduf03 c-b1u9qq"><span class="c-n92bdn c-d8btpc"><br></span></div><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-jefyi8 c-46t6vk c-i9ribn ciuwukq c-aop3ja c-crbsvi ctduf03 c-b1u9qq"><span class="c-n92bdn c-d8btpc"><br></span></div><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-jefyi8 c-46t6vk c-aop3ja c-b1u9qq c-crbsvi ctduf03 c-i9ribn ciuwukq"><span class="c-n92bdn c-d8btpc"><br></span></div><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-jefyi8 c-46t6vk c-b1u9qq c-aop3ja c-crbsvi ctduf03 c-i9ribn ciuwukq c-167ugi"><span class="c-n92bdn c-d8btpc"><br></span></div><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-jefyi8 c-46t6vk c-aop3ja c-b1u9qq c-crbsvi ctduf03 c-i9ribn ciuwukq"><span class="c-n92bdn c-d8btpc"><br></span></div></div><span class="c-fi10o0 c-7v3xdu">LOW</span></div></div></div><div class="c-lc9846 c-oaxxat c-rri4mx cbk0zbb c-ic30jh cybhvgc c-5pdfmv c-crbsvi ctduf03 cb30v7x c2r04j0"><div class="c-lc9846 c-oaxxat cxpk1f6 c-rri4mx c-evftdq c-5pdfmv"><span class="c-taweo c-la7dy c-n92bdn c-i9vfpo c-9n9du0">Product Featires</span><span class="c-n92bdn c-mb8mk c-i9vfpo cybjsex c-obno21 cblkw62"><span style="font-size: 26.1px;">Lorem ipsum dolor sit amet, consectetur adipiscing elittempor&nbsp;</span></span></div><div class="c-lc9846 c-oaxxat c-rri4mx cevei02 c-5pdfmv c-3n63zq c-46t6vk cb5pa8m c-evftdq c-4ti4bs"><div class="c-lc9846 c-oaxxat cxpk1f6 c-rri4mx c-hou3zo c7l9c6s c-crbsvi ctduf03 cnvgvs5 cck0jdd cb447zj c6tnw1b"><img src="assets/placeholder-1-1.webp" alt="Image header" class="c-i9vfpo ciusx6p ch8yica c-9sljs7 cmptzie c-heo96r cgb5acr c-ykpa5g c-g5r7oi c-2dppsr" id="1" loading="lazy"/><div class="c-lc9846 c-oaxxat cxpk1f6 c-rri4mx c-6nisy2 c-aop3ja c-b1u9qq c-crbsvi ctduf03 c-sx1vvb c8q8of c-xempt3 c-1vttgr cuhz3h5"><span class="c-n92bdn c-mbvm3 cybkfeg cxmodm7">Step 1</span><div class="c-lc9846 c-oaxxat cxpk1f6 c-rri4mx c7l9c6s c-b1u9qq c-crbsvi c-mbvm3 cyqfjjo c-aop3ja ctduf03 c-xempt3 ctw7niw"><span class="c-mb8mk c-n92bdn cjz719g c-jp40lq c-voes68 ctw7niw">Lorem ipsum dolor sit amet, <br>consectetur adipiscing elit, sed <br>do eiusmod tempor incididunt<br>&nbsp;ut labore et dolore</span></div></div></div><div class="c-lc9846 c-oaxxat cxpk1f6 c-rri4mx c-ic30jh c7l9c6s cb447zj c-crbsvi ctduf03 cc325bb c6tnw1b"><img src="assets/placeholder-1-1.webp" alt="Image header" class="c-i9vfpo ciusx6p ch8yica cv4ctcs cmptzie c-heo96r cgb5acr c-ykpa5g c-g5r7oi c-2dppsr" id="1" loading="lazy"/><div class="c-lc9846 c-oaxxat cxpk1f6 c-rri4mx c-6nisy2 c-b1u9qq c-aop3ja c-crbsvi ctduf03 c-hou3zo c8q8of c-xempt3 c-1vttgr cuhz3h5"><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-3n63zq c-aop3ja c-b1u9qq ctduf03 c-crbsvi cxmodm7 c-x2elfo"><span class="c-mb8mk cybkfeg cjz719g c-voes68 ctw5qkb">Step 2</span></div><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-3n63zq cyqfjjo c-mbvm3 cybhvgc c-aop3ja c-b1u9qq c-crbsvi ctduf03"><span class="c-n92bdn c-d8btpc c-jp40lq"><div>Lorem ipsum dolor sit amet, <br>consectetur adipiscing elit, sed <br>do eiusmod tempor incididunt<br>&nbsp;ut labore et dolore</div></span></div></div></div><div class="c-lc9846 c-oaxxat cxpk1f6 c-rri4mx c-ic30jh c7l9c6s cb447zj c-crbsvi ctduf03 c-1vttgr c6tnw1b"><img src="assets/placeholder-1-1.webp" alt="Image header" class="c-i9vfpo ciusx6p ch8yica c-9sljs7 cmptzie c-heo96r cgb5acr c-g5papx c-ykpa5g c-xempt3 c-2dppsr" id="1" loading="lazy"/><div class="c-lc9846 c-oaxxat cxpk1f6 c-rri4mx c-6nisy2 c-aop3ja c-b1u9qq c-crbsvi ctduf03 c-hou3zo c8q8of c-xempt3 c-1vttgr cuhz3h5"><span class="c-maln1 cybkfeg c-n92bdn cxmodm7 c-voes68 ctw5qkb">Step 3</span><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-3n63zq c-aop3ja c-b1u9qq c-crbsvi ctduf03 cybhvgc c-mbvm3"><span class="c-n92bdn cyqfjjo c-mbvm3 c-jp40lq"><div>Lorem ipsum dolor sit amet,</div><div>consectetur adipiscing elit, sed</div><div>do eiusmod tempor incididunt</div><div>&nbsp;ut labore et dolore</div></span></div></div></div></div></div><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-a4oera c-46t6vk"><div class="c-lc9846 c-oaxxat cxpk1f6 c-rri4mx c-evftdq c-5pdfmv"><span class="c-taweo c-la7dy c-n92bdn c-i9vfpo c-9n9du0">Lifestyle Pictures/Product Images</span><span class="c-n92bdn c-mb8mk c-i9vfpo c-obno21">Lorem ipsum dolor sit amet, consectetur adipiscing elittempor&nbsp;</span></div><div class="c-lc9846 c-oaxxat c-rri4mx cevei02 c7l9c6s c-a4oera c-46t6vk cb447zj c-evftdq"><img src="assets/placeholder-1-1.webp" class="c-ix4acl cjmgjye c-d7jzl0 cmpwjgi c7e7cj7 c-5gdedl c-a211gn c9dw78e" loading="lazy"/><img src="assets/placeholder-1-1.webp" class="c-ix4acl cjmgjye c-d7jzl0 cmpwjgi c7e7cj7 c-5gdedl c-a211gn c9dw78e" loading="lazy"/><img src="assets/placeholder-1-1.webp" class="c-ix4acl cjmgjye c-d7jzl0 cmpwjgi c7e7cj7 c-5gdedl c-a211gn c9dw78e" loading="lazy"/><img src="assets/placeholder-1-1.webp" class="c-ix4acl cjmgjye c-d7jzl0 cmpwjgi c7e7cj7 c-5gdedl c-a211gn c9dw78e" loading="lazy"/><img src="assets/placeholder-1-1.webp" class="c-ix4acl cjmgjye c-d7jzl0 cmpwjgi c7e7cj7 c-5gdedl c-a211gn cx8yn36 c9dw78e" loading="lazy"/></div><div class="c-lc9846 c-oaxxat cxpk1f6 c-rri4mx c7l9c6s cw8uyhy c7e7cj7 c-6s5fkd c1kzpo2 c-4aoy6u" data-sparqcms-component-id="198e7b00371621dd1e0b9ab"><button class="c-lc9846 c-oaxxat cevei02 c-rri4mx cekhueh c-jaytv5 c-sc1q4l cuo370x c-cgp2b4 cgt2htg cwzv3pd cey0ojg cwtbbi2 ch8wzy4 c-i9vfpo c-evftdq c7l9c6s c-4au6wl cixnl4f c-mb6oog cwspyg7 c-4aoy6u c8qawi cguwjkm cfms42u cai6sxh"><span class="c-mb8mk cey0ojg c-v947c4 cybkfeg cwzv3pd c-i9vfpo cgt2htg c-jp2qmo ctw70jd cmmlwk5">ORDER NOW &amp; SAVE 50% 👉</span></button><div class="c-lc9846 c-oaxxat cevei02 c-rri4mx c7l9c6s c-aojzn2 c-b1p5ui c-mwb6z ckx6qpl cumyka9 c-chtp1s c-evftdq cvtftzx c-6s5fkd c1kzpo2 c-4aoy6u cf9qybc cfms42u"><img src="assets/pseudo.webp" alt="Image header" class="c-hu1iqn c6hn9im c-d7jzl0 c6yq6k4" id="1" loading="lazy"/><span class="c-fi10o0">Ships by 22nd December</span><span class="c-n92bdn c-d8btpc">&nbsp;| Stock Levels&nbsp;</span><div class="c-lc9846 c-oaxxat c-rri4mx cevei02 c7l9c6s c-3n63zq c-46t6vk c-aop3ja c-b1u9qq c-crbsvi ctduf03 crurv1u c-evftdq"><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-qg9kl0 c-46t6vk c-i9ribn ciuwukq c-aop3ja c-crbsvi ctduf03 c-b1u9qq"><span class="c-n92bdn c-d8btpc"><br></span></div><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-jefyi8 c-46t6vk c-i9ribn ciuwukq c-aop3ja c-crbsvi ctduf03 c-b1u9qq"><span class="c-n92bdn c-d8btpc"><br></span></div><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-jefyi8 c-46t6vk c-aop3ja c-b1u9qq c-crbsvi ctduf03 c-i9ribn ciuwukq"><span class="c-n92bdn c-d8btpc"><br></span></div><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-jefyi8 c-46t6vk c-b1u9qq c-aop3ja c-crbsvi ctduf03 c-i9ribn ciuwukq c-167ugi"><span class="c-n92bdn c-d8btpc"><br></span></div><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-jefyi8 c-46t6vk c-aop3ja c-b1u9qq c-crbsvi ctduf03 c-i9ribn ciuwukq"><span class="c-n92bdn c-d8btpc"><br></span></div></div><span class="c-fi10o0 c-7v3xdu">LOW</span></div></div></div><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s cbk0zbb c-i9vfpo c-6s5fkd c1kzpo2"><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-3n63zq c-i9vfpo"><span class="c-la7dy cybkfeg c-l3mkvr c-n92bdn c-jokuzw ctwrg49">Comparison Table</span><span class="c-n92bdn c-mb8mk cybjsex c-jp2qmo ctw5qkb">Lorem ipsum dolor sit amet, consectetur adipiscing elittempor</span></div><div class="c-lc9846 c-oaxxat c-rri4mx cevei02 c7l9c6s cpt196w c-i9vfpo c-mb8mk cxmodm7 cybjsex c-evftdq cnyq4y5 c2u2kz6 c-lyy4od"><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c-3n63zq cdtq9ip cnzx5hm c-crbsvi ctduf03 c-orcywl c-jp6kju cxtz8mo c1w7yre ctw4gl9 c9dxh7g cwjxvni"><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-3n63zq c-i9vfpo cfvxcbd csb16kq cixnl4f cmyac1f cxb9ifj cnkzvdv"><span class="c-n92bdn cxmodm7 ctw4gl9">Fast, stable 5.8 GHz WiFi</span></div><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-3n63zq c-i9vfpo cfvxcbd csb16kq cixnl4f cxb9ifj cnkzvdv"><span class="c-n92bdn ctw4gl9">Latest Bluetooth 5.3</span></div><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-3n63zq c-i9vfpo cfvxcbd csb16kq cixnl4f cnkzvdv cxb9ifj"><span class="c-n92bdn ctw4gl9">Compact and heat-resistant</span></div><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-3n63zq c-i9vfpo cfvxcbd csb16kq cixnl4f cxb9ifj"><span class="c-n92bdn ctw4gl9">2-year warranty &amp; support</span></div><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-3n63zq c-i9vfpo cfvxcbd csb16kq cixnl4f cnkzvdv cxb9ifj"><span class="c-n92bdn ctw4gl9">10,000+ tested uses</span></div><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-3n63zq c-i9vfpo cfvxcbd csb16kq cixnl4f cxb9ifj cnkzvdv"><span class="c-n92bdn ctw4gl9">10,000+ tested uses</span></div></div><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-bag87s c-ix49lw c-mb4rpv cyn51s8 cmpa6x1 c-crbsvi ctduf03 c-4au6wl cnx0fn2 c8mgzc ctxdl2k c9dwa76 cc6ses3 c-flk1m8"><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-3n63zq c-i9vfpo c-4au6wl cz02kxo c-msh9t cun148d c-6s5fkd c1kzpo2"><img src="assets/placeholder-1-1.webp" class="c-i5ddzv cjmgjye c-d7jzl0 c-75arrj ctfmc74 coiioin c-6csgn2 cjyj6jl c-rej8eb c7hlt2a cxcd3m9 co9kv5w cfdyeng c6y5xr4 cfophef cg6g2se cbuk2vp" loading="lazy"/><span class="c-n92bdn c-msh9t c-jp40lq c7e7cj7">Vital Health</span></div><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-3n63zq c-i9vfpo cixnl4f cfvxcbd csb16kq cnvgvs5 c-xwzdkv cnkzvdv cxb9ifj"><img src="assets/Group.svg" class="c-i84cyo cjmgjye c-d7jzl0" loading="lazy"/></div><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-3n63zq c-i9vfpo cfvxcbd csb16kq cixnl4f cnkzvdv cxb9ifj"><img src="assets/Group.svg" class="c-i84cyo cjmgjye c-d7jzl0 csb16kq" loading="lazy"/></div><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-3n63zq c-i9vfpo csb16kq cfvxcbd cixnl4f cnkzvdv cxb9ifj"><img src="assets/Group.svg" class="c-i84cyo cjmgjye c-d7jzl0" loading="lazy"/></div><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-3n63zq c-i9vfpo cfvxcbd csb16kq cixnl4f cnkzvdv cxb9ifj"><img src="assets/Group.svg" class="c-i84cyo cjmgjye c-d7jzl0" loading="lazy"/></div><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-3n63zq c-i9vfpo cfvxcbd csb16kq cixnl4f cnkzvdv cxb9ifj"><img src="assets/Group.svg" class="c-i84cyo cjmgjye c-d7jzl0" loading="lazy"/></div><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-3n63zq c-i9vfpo cfvxcbd csb16kq cixnl4f cxb9ifj cnkzvdv"><img src="assets/Group.svg" class="c-i84cyo cjmgjye c-d7jzl0" loading="lazy"/></div></div><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-3n63zq c-ix3r2j c-crbsvi ctduf03 cnwmdxg c-4au6wl c8mgzc ctxdl2k c9dwa76 cc6ed2h"><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-3n63zq c-i9vfpo c-4au6wl c-1vttgr c1kzpo2 c-6s5fkd"><img src="assets/placeholder-1-1.webp" class="c-i5ddzv cjmgjye c-d7jzl0 ctfmc74 cq10fwz cohf3bx c7hlt2a c-tv8e1c cxcd3m9 c-t3rr50" loading="lazy"/><span class="c-n92bdn c-msh9t cz02kxo">Competitor</span></div><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-3n63zq c-gx6u2y cfvxcbd csb16kq cixnl4f cxb9ifj cnkzvdv"><img src="assets/Group%201970.svg" class="c-i84cyo cjmgjye c-d7jzl0" loading="lazy"/></div><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-3n63zq c-i9vfpo cfvxcbd csb16kq cixnl4f cnkzvdv cxb9ifj"><img src="assets/Group%201970.svg" class="c-i84cyo cjmgjye c-d7jzl0" loading="lazy"/></div><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-3n63zq c-i9vfpo cfvxcbd csb16kq cixnl4f cnkzvdv cxb9ifj"><img src="assets/Group%201970.svg" class="c-i84cyo cjmgjye c-d7jzl0" loading="lazy"/></div><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-3n63zq c-i9vfpo cfvxcbd csb16kq cixnl4f cnkzvdv cxb9ifj"><img src="assets/Group%201970.svg" class="c-i84cyo cjmgjye c-d7jzl0" loading="lazy"/></div><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-3n63zq c-i9vfpo cfvxcbd csb16kq cixnl4f cnkzvdv cxb9ifj"><img src="assets/Group%201970.svg" class="c-i84cyo cjmgjye c-d7jzl0" loading="lazy"/></div><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-3n63zq c-i9vfpo cfvxcbd csb16kq cixnl4f cnkzvdv cxb9ifj"><img src="assets/Group%201970.svg" class="c-i84cyo cjmgjye c-d7jzl0" loading="lazy"/></div></div></div><div class="c-lc9846 c-oaxxat cxpk1f6 c-rri4mx c7l9c6s cw8uyhy c-i9vfpo c-aop3ja c-b1u9qq c7e7cj7 c-6s5fkd c1kzpo2 c-4aoy6u" data-sparqcms-component-id="198e7b00371621dd1e0b9ab"><button class="c-lc9846 c-oaxxat cevei02 c-rri4mx cekhueh c-jaytv5 c-sc1q4l cuo370x c-cgp2b4 cgt2htg cwzv3pd cey0ojg cwtbbi2 ch8wzy4 c-i9vfpo c-evftdq c7l9c6s c-4au6wl cixnl4f c-mb6oog cwspyg7 c-4aoy6u c8qawi cguwjkm cfms42u cai6sxh"><span class="c-mb8mk cey0ojg c-v947c4 cybkfeg cwzv3pd c-i9vfpo cgt2htg c-jp2qmo ctw70jd cmmlwk5">ORDER NOW &amp; SAVE 50% 👉</span></button><div class="c-lc9846 c-oaxxat cevei02 c-rri4mx c7l9c6s c-aojzn2 c-b1p5ui c-mwb6z ckx6qpl cumyka9 c-chtp1s c-evftdq cvtftzx c-6s5fkd c1kzpo2 c-4aoy6u cf9qybc cfms42u"><img src="assets/pseudo.webp" alt="Image header" class="c-hu1iqn c6hn9im c-d7jzl0 c6yq6k4" id="1" loading="lazy"/><span class="c-fi10o0">Ships by 22nd December</span><span class="c-n92bdn c-d8btpc">&nbsp;| Stock Levels&nbsp;</span><div class="c-lc9846 c-oaxxat c-rri4mx cevei02 c7l9c6s c-3n63zq c-46t6vk c-aop3ja c-b1u9qq c-crbsvi ctduf03 crurv1u c-evftdq"><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-qg9kl0 c-46t6vk c-i9ribn ciuwukq c-aop3ja c-crbsvi ctduf03 c-b1u9qq"><span class="c-n92bdn c-d8btpc"><br></span></div><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-jefyi8 c-46t6vk c-i9ribn ciuwukq c-aop3ja c-crbsvi ctduf03 c-b1u9qq"><span class="c-n92bdn c-d8btpc"><br></span></div><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-jefyi8 c-46t6vk c-aop3ja c-b1u9qq c-crbsvi ctduf03 c-i9ribn ciuwukq"><span class="c-n92bdn c-d8btpc"><br></span></div><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-jefyi8 c-46t6vk c-b1u9qq c-aop3ja c-crbsvi ctduf03 c-i9ribn ciuwukq c-167ugi"><span class="c-n92bdn c-d8btpc"><br></span></div><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-jefyi8 c-46t6vk c-aop3ja c-b1u9qq c-crbsvi ctduf03 c-i9ribn ciuwukq"><span class="c-n92bdn c-d8btpc"><br></span></div></div><span class="c-fi10o0 c-7v3xdu">LOW</span></div></div></div><div class="c-lc9846 c-oaxxat cevei02 c-rri4mx c7l9c6s c-b1u9qq c-evftdq cb4o0kw c-aop3ja c-d8btpc cvwgvro ctwsx2k c-eok4tn c-y3xmfn c-raas7n cc7eiwg c-d6dh92"><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-3n63zq cb4121u c6imoy6 c-468i9h cfr8k07"><img src="assets/30-days-guarantee.png" class="c-hi7sxz cjmgjye c-d7jzl0" loading="lazy"/></div><img src="assets/30-days-guarantee.png" class="c-hi7sxz cjmgjye c-d7jzl0 c-o6hhdg c6yq6k4 c7e7cj7 c-5ffk2m c-b19sec cx8yn36 c-ehlcw8" loading="lazy"/><div class="c-lc9846 c-oaxxat cxpk1f6 c-rri4mx c-5pdfmv c-ix1u3y cg22cm1 c-dyrr88 ctpekst c-orcywl c7e7cj7 c-1vttgr cuhz3h5 c37snoh c9e01w9"><span class="c-oaxxat c7l9c6s c-orcywl cybkfeg c-eocicr cey0ojg cjz719g c-468i9h c6tnw1b cvuhgzw c-voes68 cc325bb c-flgqz4 c-o5vaq9 c-he2llt">30-Day Money Back Guarantee</span><span class="c-oaxxat c-orcywl c7l9c6s cey0ojg cjz719g c-voes68 chmz2ab">We're cofident you will love with the Vital Health Ring Just like our 2000+ customers. However, in the unlikely case you are not satisfied, just return the package within 30 days for a refund, no questions asked!</span><div class="c-lc9846 c-oaxxat cxpk1f6 c-rri4mx c7l9c6s cw8uyhy c-crbsvi ctduf03 c7e7cj7 c-6s5fkd c1kzpo2 c-4aoy6u c-w9u8xv" data-sparqcms-component-id="198e7b00371621dd1e0b9ab"><button class="c-lc9846 c-oaxxat cevei02 c-rri4mx cekhueh c-jaytv5 c-sc1q4l cuo370x c-cgp2b4 cgt2htg cwzv3pd cey0ojg cwtbbi2 ch8wzy4 c-i9vfpo c-evftdq c7l9c6s c-4au6wl cixnl4f c-mb6oog cwspyg7 c-4aoy6u c7e7d9w cguwjkm cfms42u cai6sxh"><span class="c-mb8mk cey0ojg c-v947c4 cybkfeg cwzv3pd c-i9vfpo cgt2htg c-jp2qmo ctw70jd cmmlwk5">ORDER NOW &amp; SAVE 50% 👉</span></button><div class="c-lc9846 c-oaxxat cevei02 c-rri4mx c7l9c6s c-aojzn2 c-b1p5ui c-mwb6z ckx6qpl cumyka9 c-chtp1s cvtftzx c-6s5fkd c1kzpo2 c-4aoy6u cf9qybc cfms42u"><img src="assets/pseudo.webp" alt="Image header" class="c-hu1iqn c6hn9im c-d7jzl0 c6yq6k4" id="1" loading="lazy"/><span class="c-fi10o0">Ships by 22nd December</span><span class="c-n92bdn c-d8btpc">&nbsp;| Stock Levels&nbsp;</span><div class="c-lc9846 c-oaxxat c-rri4mx cevei02 c7l9c6s c-3n63zq c-46t6vk c-aop3ja c-b1u9qq c-crbsvi ctduf03 crurv1u c-evftdq"><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-qg9kl0 c-46t6vk c-i9ribn ciuwukq c-aop3ja c-crbsvi ctduf03 c-b1u9qq"><span class="c-n92bdn c-d8btpc"><br></span></div><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-jefyi8 c-46t6vk c-i9ribn ciuwukq c-aop3ja c-crbsvi ctduf03 c-b1u9qq"><span class="c-n92bdn c-d8btpc"><br></span></div><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-jefyi8 c-46t6vk c-aop3ja c-b1u9qq c-crbsvi ctduf03 c-i9ribn ciuwukq"><span class="c-n92bdn c-d8btpc"><br></span></div><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-jefyi8 c-46t6vk c-b1u9qq c-aop3ja c-crbsvi ctduf03 c-i9ribn ciuwukq c-167ugi"><span class="c-n92bdn c-d8btpc"><br></span></div><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-jefyi8 c-46t6vk c-aop3ja c-b1u9qq c-crbsvi ctduf03 c-i9ribn ciuwukq"><span class="c-n92bdn c-d8btpc"><br></span></div></div><span class="c-fi10o0 c-7v3xdu">LOW</span></div></div></div></div><div class="c-lc9846 c-oaxxat c-rri4mx cevei02 c-a4oera c-ic30jh cybhvgc c-5pdfmv c-crbsvi ctduf03 cb30v7x c-i9vfpo c2r04j0"><div class="c-lc9846 c-oaxxat cxpk1f6 c-rri4mx c-evftdq c-5pdfmv c-aop3ja c-b1u9qq"><span class="c-taweo c-la7dy c-n92bdn c-i9vfpo c-9n9du0">Reviews</span><span class="c-n92bdn c-mb8mk c-i9vfpo cybkfeg c-obno21">Lorem ipsum dolor sit amet, consectetur adipiscing elittempor&nbsp;</span></div><div class="c-lc9846 c-oaxxat c-rri4mx cevei02 c-5pdfmv c-a4oera c-46t6vk cb4o0kw c-i9vfpo c-evftdq c-aop3ja c-b1u9qq c-k1hfkf c-raas7n cuhz3h5"><div class="c-lc9846 c-oaxxat cxpk1f6 c-rri4mx c-ic30jh c-5pdfmv cb447zj c-crbsvi ctduf03 c-ix3430 c-1vttgr c7e7cj7 c-7hadx2 c9dzb79 cc325bb cuhz3h5"><img src="assets/placeholder-1-1.webp" alt="Image header" class="c-i9vfpo ciusx6p c-9sljs7 cmptzie c-jqasgk c-gwkbkw cgb5acr c-g5papx c-ykpa5g c-xempt3 c-2dppsr" id="1" loading="lazy"/><div class="c-lc9846 c-oaxxat cxpk1f6 c-rri4mx c-6nisy2 c-aop3ja c-b1u9qq c-crbsvi ctduf03 c-hou3zo c-5pdfmv c8q8of c-xempt3 cnkzvdv c-xi84yw cuhz3h5 c6tnw1b"><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-a4oera c-46t6vk c-xempt3 c-kixfe9 c-6s5fkd c1kzpo2"><img src="assets/five-strars-icon.webp" class="c-i5ddzv cjmgjye c-d7jzl0 cms8v4l c570edc c-4aoy6u c5ebccj" loading="lazy"/></div><span class="c-mcilm cybkfeg c-n92bdn cxmodm7 c-oaxxat c-jp3dm7 c-voes68 ctw5qkb">It actually drives on the ceiling</span><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-a4oera c-aop3ja c-b1u9qq c-crbsvi ctduf03 cybhvgc c-mbvm3"><span class="cmyac1f cyqfjjo c-mdsko c-jp5aks">I couldn’t believe it until I saw it. Within <br>seconds it was spinning on the ceiling and my son was jumping up and down<br>&nbsp;laughing. Worth every penny.</span></div></div></div><div class="c-lc9846 c-oaxxat cxpk1f6 c-rri4mx c-ic30jh c-5pdfmv cb447zj c-crbsvi ctduf03 c-ix3430 c7e7cj7 c-1vttgr cc325bb c9dzb79 cuhz3h5"><img src="assets/placeholder-1-1.webp" alt="Image header" class="c-i9vfpo ciusx6p c-jq9ky7 cv4ctcs cmptzie c-gwkbkw cgb5acr c-ykpa5g c-g5r7oi c-2dppsr c-litkn6" id="1" loading="lazy"/><div class="c-lc9846 c-oaxxat cxpk1f6 c-rri4mx c-6nisy2 c-b1u9qq c-aop3ja c-crbsvi ctduf03 c-hou3zo c-5pdfmv c8q8of c-xempt3 c-xi84yw cuhz3h5"><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-a4oera c-46t6vk c-6s5fkd c1kzpo2 c-kixfe9 c-xempt3"><img src="assets/five-strars-icon.webp" class="c-i5ddzv cjmgjye c-d7jzl0 c-4aoy6u c-vlvq6z cms8v4l c570edc c7e7cj7 c-w5clsh cb2nacf" loading="lazy"/></div><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c-5pdfmv c-a4oera c-aop3ja c-b1u9qq ctduf03 c-crbsvi cxmodm7"><span class="c-mb8mk cybkfeg cjz719g c-jp3dm7 c-voes68 ctw5qkb">The readings are spot-on and</span></div><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-a4oera cyqfjjo c-mbvm3 cybhvgc c-aop3ja c-b1u9qq c-crbsvi ctduf03"><span class="cmyac1f c-mdsko c-jp5aks">We’ve had so many remote control cars that got used once. This one? My daughter plays with it every day. It’s that fun. No more to box rejects.</span></div></div></div><div class="c-lc9846 c-oaxxat cxpk1f6 c-rri4mx c-hou3zo c-5pdfmv c-crbsvi ctduf03 cnvgvs5 cck0jdd cb447zj c-ix3430 c7e7cj7 cnkzvdv c-1vttgr c9dzb79 cc325bb cuhz3h5"><img src="assets/placeholder-1-1.webp" alt="Image header" class="c-i9vfpo ciusx6p cly1wkv c-9sljs7 cmptzie c-gwkbkw cgb5acr c-ykpa5g c-g5r7oi c-2dppsr" id="1" loading="lazy"/><div class="c-lc9846 c-oaxxat cxpk1f6 c-rri4mx c-6nisy2 c-aop3ja c-b1u9qq c-crbsvi ctduf03 c-sx1vvb c-5pdfmv c8q8of c-xempt3 c-xi84yw cuhz3h5"><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-a4oera c-46t6vk c-xempt3 c-kixfe9 c-6s5fkd c1kzpo2"><img src="assets/five-strars-icon.webp" alt="Image header" class="c-i5ddzv c-d7jzl0 c-img9rw c-rp8xgd c-4aoy6u c-vlvq6z cms8v4l c570edc c6y5xr4" id="1" loading="lazy"/></div><span class="c-n92bdn c-mbvm3 cybkfeg cxmodm7 c-oaxxat c-jp3dm7">I’m feeling better than ever</span><div class="c-lc9846 c-oaxxat cxpk1f6 c-rri4mx c7l9c6s c-b1u9qq c-crbsvi c-mbvm3 cyqfjjo c-aop3ja ctduf03 c-xempt3 ctw7niw"><span class="c-mdsko cmyac1f c8cprm c-jp5aks c-voes68 ctw4gl9">He used to get bored so fast. Now he <br>watches it flip and spin on the ceiling like<br>it’s from another planet. This thing brought the wow factor.</span></div></div></div></div><div class="c-lc9846 c-oaxxat cxpk1f6 c-rri4mx c7l9c6s cw8uyhy c-aop3ja c-b1u9qq c-i9vfpo c7e7cj7 c-6s5fkd c1kzpo2 c-4aoy6u" data-sparqcms-component-id="198e7b00371621dd1e0b9ab"><button class="c-lc9846 c-oaxxat cevei02 c-rri4mx cekhueh c-jaytv5 c-sc1q4l cuo370x c-cgp2b4 cgt2htg cwzv3pd cey0ojg cwtbbi2 ch8wzy4 c-i9vfpo c-evftdq c7l9c6s c-4au6wl cixnl4f c-mb6oog cwspyg7 c-4aoy6u c8qawi cguwjkm cfms42u cai6sxh"><span class="c-mb8mk cey0ojg c-v947c4 cybkfeg cwzv3pd c-i9vfpo cgt2htg c-jp2qmo ctw70jd cmmlwk5">ORDER NOW &amp; SAVE 50% 👉</span></button><div class="c-lc9846 c-oaxxat cevei02 c-rri4mx c7l9c6s c-aojzn2 c-b1p5ui c-mwb6z ckx6qpl cumyka9 c-chtp1s c-evftdq cvtftzx c-6s5fkd c1kzpo2 c-4aoy6u cf9qybc cfms42u"><img src="assets/pseudo.webp" alt="Image header" class="c-hu1iqn c6hn9im c-d7jzl0 c6yq6k4" id="1" loading="lazy"/><span class="c-fi10o0">Ships by 22nd December</span><span class="c-n92bdn c-d8btpc">&nbsp;| Stock Levels&nbsp;</span><div class="c-lc9846 c-oaxxat c-rri4mx cevei02 c7l9c6s c-a4oera c-46t6vk c-aop3ja c-b1u9qq c-crbsvi ctduf03 crurv1u c-evftdq"><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-qg9kl0 c-46t6vk c-i9ribn ciuwukq c-aop3ja c-crbsvi ctduf03 c-b1u9qq"><span class="c-n92bdn c-d8btpc"><br></span></div><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-jefyi8 c-46t6vk c-i9ribn ciuwukq c-aop3ja c-crbsvi ctduf03 c-b1u9qq"><span class="c-n92bdn c-d8btpc"><br></span></div><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-jefyi8 c-46t6vk c-aop3ja c-b1u9qq c-crbsvi ctduf03 c-i9ribn ciuwukq"><span class="c-n92bdn c-d8btpc"><br></span></div><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-jefyi8 c-46t6vk c-b1u9qq c-aop3ja c-crbsvi ctduf03 c-i9ribn ciuwukq c-167ugi"><span class="c-n92bdn c-d8btpc"><br></span></div><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-jefyi8 c-46t6vk c-aop3ja c-b1u9qq c-crbsvi ctduf03 c-i9ribn ciuwukq"><span class="c-n92bdn c-d8btpc"><br></span></div></div><span class="c-fi10o0 c-7v3xdu">LOW</span></div></div></div><div class="c-lc9846 c-oaxxat cxpk1f6 c-rri4mx c-evftdq c7l9c6s ce7mmq8 cun148d c-d8btpc cnvzeeg c-i9vfpo cwhfbnb"><div class="c-lc9846 c-oaxxat cevei02 c-rri4mx c-evftdq c7l9c6s c-jpgxsh c-mb6oog cogmj4t cnvgvs5 cekcti9 c-2hf5cf cu8uuf8 cck0jdd ctdziwb c-cr6oza c-i9vfpo cleyl2k c332511 c-k1hfkf cn0j7ap c-raas7n"><div class="c-lc9846 c-oaxxat cxpk1f6 c-rri4mx c-ix2b5x c-evftdq c7l9c6s cck0jdd c-3n63zq c-4au6wl c-jpgxsh c7e7cj7 c2yqw0g c-6s3ils c1l1mmn cx8yn36 c-468i9h czi9ief"><img src="assets/100-guaranteed-badge.webp" alt="Image header" class="cujgfyk cjmgjye c-d7jzl0 ctfmc74 c5h72b3 c-apo6h0 cr8hj7x c7j96ud c-468i9h c-9z5cun" id="1" loading="lazy"/><img src="assets/placeholder-1-1.webp" class="c-i9vfpo c7fqib0 ciont3r c-9sljs7 cmpx6g1 c-g070ip c-4ixs3q c-bezd9b c7e7cj7 cx8yn36" loading="lazy"/></div><div class="c-lc9846 c-oaxxat cevei02 c-rri4mx c-dhwxf8 c-ix2b5x cun148d c7l9c6s c-b8cuc4 c-evftdq c2u6ewc c7e7cj7 cnkzvdv c6tnw1b cc325bb cq341an"><div class="c-lc9846 c-oaxxat cxpk1f6 c-rri4mx c-b1u9qq c-aop3ja c-i9vfpo c-v258an cq341an c-panc6b cdmzfcp"><span class="c-n92bdn cybkfeg c-la7dy cey0ojg c-joib1s cthdpdc c-panc6b cq341an">End Offer Section</span></div><div class="c-lc9846 c-oaxxat cxpk1f6 c-rri4mx cpswzdc c-aop3ja c-b1u9qq cey0ojg c1kzpo2 cdmzfcp clna6dh"><div class="c-lc9846 c-oaxxat cxpk1f6 c-rri4mx c-gx6u2y c-orcywl c-crbsvi c-b1u9qq c-aop3ja c1kzpo2 c-4twv"><div class="c-lc9846 c-oaxxat cevei02 c-rri4mx c-evftdq c7l9c6s cb4o0kw cnvebu1 ccjxzf9 cel35e0 c-mb5epe cwtclh4 cey0ojg c49eq3z"><span class="cey0ojg cybkfeg c-msh9t c-joo1xj c-v258an cfm9p81">LIMITED TIME OFFER</span><div class="c-lc9846 c-oaxxat cxpk1f6 c-rri4mx c5v55s7 c-aop3ja c-b1u9qq c-crbsvi ctduf03"><span class="c20hfx1 cybkfeg c-eocicr c-2bvdny" data-timer="">00:59:55</span></div></div><span class="c-n92bdn c-d8btpc cybjsex c-aojzn2 c-b1rpsm c-468i9h">Up to 50% OFF for a limited time only.</span><div class="c-lc9846 c-o6hhdg cxpk1f6 c-rri4mx c-ix2b5x c-evftdq c7l9c6s cxgbgh8 c-3n63zq c-4au6wl c-jpgxsh c7e7cj7 c2yqw0g c-6s3ils c1l1mmn cx8yn36 c-4aoy6u czi9ief" data-sparqcms-component-id="198ecb7d9cae447fd67be75"><div class="c-lc9846 c-oaxxat cevei02 c-rri4mx c-evftdq c7l9c6s c7y4ib6 ctfmc74 coe4brr c-aqrrnq c-aop3ja c-b1u9qq c-crbsvi ctduf03 cixt0c0 cnkzvdv c-1vttgr c-6s5fkd c1kzpo2 c-ioryhn c-ibzuv8 cecrk39"><img src="assets/100-guaranteed-badge.webp" alt="Image header" class="cujgfyk cjmgjye c-d7jzl0 c-kfumxj coe4brr c-arbk93 c7j96ud c-468i9h c-9z5cun" id="1" loading="lazy"/></div><img class="c-hi7sxz cjmgjye c-d7jzl0 c-9sljs7 cmpx6g1 c-4htjxh c-bezd9b c7e7cj7 cx8yn36" loading="lazy"/></div><div class="c-lc9846 c-oaxxat cevei02 c-rri4mx c7l9c6s c-crbsvi c-b1u9qq cnvgvs5 c-6s5fkd c-ohjtqh cx5rxpp"><img src="assets/green-checkbox-2-icon.webp" alt="Image header" class="c-hse4yk c6iqupc c-d7jzl0 c-6khkbl c-6s4sku" id="1" loading="lazy"/><span class="c-fi10o0 cxg88up c-6s4sku">Fast shipping</span></div><div class="c-lc9846 c-oaxxat cevei02 c-rri4mx c7l9c6s cnvgvs5 c-b1u9qq c-crbsvi c7e7cj7 c-ohjtqh cx5rxpp"><img src="assets/green-checkbox-2-icon.webp" alt="Image header" class="c-hse4yk c6iqupc c-d7jzl0 c-6khkbl c-6s4sku" id="1" loading="lazy"/><span class="c-fi10o0 cxg88up c-6s4sku">30-Day 100% Money-Back Guarantee</span></div><div class="c-lc9846 c-oaxxat cevei02 c-rri4mx c7l9c6s cnvgvs5 c-b1u9qq c-crbsvi c-ohjtqh cx5rxpp"><img src="assets/green-checkbox-2-icon.webp" alt="Image header" class="c-hse4yk c6iqupc c-d7jzl0 c-6khkbl c-6s4sku" id="1" loading="lazy"/><span class="c-fi10o0 cxg88up c-6s4sku">Amazing Customer Support</span></div><div class="c-lc9846 c-oaxxat cevei02 c-rri4mx c7l9c6s cnvgvs5 c-crbsvi c1kzpo2 c-ohjtqh cx5rxpp"><img src="assets/green-checkbox-2-icon.webp" alt="Image header" class="c-hse4yk c6iqupc c-d7jzl0 c-6khkbl c-6s4sku" id="1" loading="lazy"/><span class="c-fi10o0 cxg88up ciz8hx8 c-6s4sku ch5xfw4 c-flfkpj">Extra discount when ordering more than one</span></div><div class="c-lc9846 c-oaxxat cxpk1f6 c-rri4mx c7l9c6s cw8uyhy c-aojzn2 c-b1p5ui c7e7cj7 c-6s5fkd c1kzpo2 c-4aoy6u c-1vttgr c-7hadx2" data-sparqcms-component-id="198e7b00371621dd1e0b9ab"><button class="c-lc9846 c-oaxxat cevei02 c-rri4mx cekhueh c-jaytv5 c-sc1q4l cuo370x c-cgp2b4 cgt2htg cwzv3pd cey0ojg cwtbbi2 ch8wzy4 c-i9vfpo c-evftdq c7l9c6s c-4au6wl cixnl4f c-mb6oog cwspyg7 c-4aoy6u c7e7e0l cguwjkm c-1vttgr cnkzvdv cfms42u cai6sxh"><span class="c-mb8mk cey0ojg c-v947c4 cybkfeg cwzv3pd c-i9vfpo cgt2htg c-jp3dm7 ctw70jd cmmlwk5">ORDER NOW &amp; SAVE 50% 👉</span></button><div class="c-lc9846 c-oaxxat cevei02 c-rri4mx c7l9c6s c-aojzn2 c-b1p5ui c-mwb6z ckx6qpl cumyka9 c-chtp1s c-evftdq cvce7lq c-6s5fkd c1kzpo2 c-4aoy6u cf9qybc cfms42u"><img src="assets/pseudo.webp" alt="Image header" class="c-hu1iqn c6hn9im c-d7jzl0 c6yq6k4" id="1" loading="lazy"/><span class="c-fi10o0">Ships by 22nd December</span><span class="c-n92bdn c-d8btpc">&nbsp;| Stock Levels&nbsp;</span><div class="c-lc9846 c-oaxxat c-rri4mx cevei02 c7l9c6s c-3n63zq c-46t6vk c-aop3ja c-b1u9qq c-crbsvi ctduf03 crurv1u c-evftdq"><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-qg9kl0 c-46t6vk c-i9ribn ciuwukq c-aop3ja c-crbsvi ctduf03 c-b1u9qq"><span class="c-n92bdn c-d8btpc"><br></span></div><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-jefyi8 c-46t6vk c-i9ribn ciuwukq c-aop3ja c-crbsvi ctduf03 c-b1u9qq"><span class="c-n92bdn c-d8btpc"><br></span></div><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-jefyi8 c-46t6vk c-aop3ja c-b1u9qq c-crbsvi ctduf03 c-i9ribn ciuwukq"><span class="c-n92bdn c-d8btpc"><br></span></div><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-jefyi8 c-46t6vk c-b1u9qq c-aop3ja c-crbsvi ctduf03 c-i9ribn ciuwukq c-167ugi"><span class="c-n92bdn c-d8btpc"><br></span></div><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-jefyi8 c-46t6vk c-aop3ja c-b1u9qq c-crbsvi ctduf03 c-i9ribn ciuwukq"><span class="c-n92bdn c-d8btpc"><br></span></div></div><span class="c-fi10o0 c-7v3xdu">LOW</span></div></div><div class="c-lc9846 c-oaxxat cevei02 c-rri4mx c-evftdq c7l9c6s c7y4ib6 ctfmc74 coe4brr c-aqrrnq c-aop3ja c-b1u9qq c-crbsvi ctduf03 cixt0c0 cnkzvdv c-1vttgr c-6s5fkd c1kzpo2 c-ioryhn c-ibzuv8 cecrk39"></div></div></div></div></div></div><div class="c-lc9846 c-oaxxat cxpk1f6 c-rri4mx c-3n4ynq c7l9c6s c-d8btpc c45vmlf cnx2mud"><span class="c-la7dy cybkfeg cgt2htg cwzv3pd c-jolhzf c-kd3imu cx351yt ccw0nr1">Frequently Asked Questions</span><div class="c-lc9846 c-oaxxat cxpk1f6 c-rri4mx c-b6rfq cx6zd46 c9b8lem"><div class="c-lc9846 cq10fwz cevei02 c-rri4mx cfvwpbu czfsfdv c-aop3ja c-b1u9qq c-crbsvi ctduf03 c-tqu0hl cxd973x c5gp6j9 cp0kwla" data-expandable-element=""><div class="c-lc9846 cq10fwz c-rri4mx cevei02 c7l9c6s c-a4oera c-46t6vk cck0jdd cnvgvs5" data-expandable-trigger="1"><span class="c-md5l5 cybkfeg cost8u3 cx223rm ccw00ri c-b72ju">Q:&nbsp;</span><span class="c-md5l5 cybkfeg ctw4gl9 cx223rm ccw00ri">Is the Vital Health Ring difficult to set up?</span><div class="c-i9vfpo c-u6bap8 c-pzcuxk cuo370x c-cgp2b4 c-mb61ox c-63hydz cf4pxvt c-46t6vk c-o6hhdg"><label htmlFor="" key="">
+            <input
+              type="checkbox"
+              id=
+              value=
+              false
+            />
+            
+          </label></div></div><div class="transition-all c-lc9846 cq10fwz c-rri4mx cxpk1f6 c7l9c6s c-a4oera c-46t6vk cck0jdd cnvgvs5 cunjmuo" data-expandable-area=""><p class="cmyac1f c-d8btpc">"Text Component" - click here to edit!</p></div></div><div class="c-lc9846 cq10fwz cevei02 c-rri4mx cfvwpbu czfsfdv c-aop3ja c-b1u9qq c-crbsvi ctduf03 c-tqu0hl cxd973x c5gp6j9 cp0kwla" data-expandable-element=""><div class="c-lc9846 cq10fwz c-rri4mx cevei02 c7l9c6s c-a4oera c-46t6vk cck0jdd cnvgvs5" data-expandable-trigger="1"><span class="c-md5l5 cybkfeg cost8u3 cx223rm ccw00ri c-b72ju">Q:&nbsp;</span><span class="c-md5l5 cybkfeg ctw4gl9 cx223rm ccw00ri">How accurate is the health data provided by the Vital Health Ring?</span><div class="c-i9vfpo c-u6bap8 c-pzcuxk cuo370x c-cgp2b4 c-mb61ox c-63hydz cf4pxvt c-46t6vk c-o6hhdg"><label htmlFor="" key="">
+            <input
+              type="checkbox"
+              id=
+              value=
+              false
+            />
+            
+          </label></div></div><div class="transition-all c-lc9846 cq10fwz c-rri4mx cxpk1f6 c7l9c6s c-a4oera c-46t6vk cck0jdd cnvgvs5 cunjmuo" data-expandable-area=""><p class="cmyac1f c-d8btpc">"Text Component" - click here to edit!</p></div></div><div class="c-lc9846 cq10fwz cevei02 c-rri4mx cfvwpbu czfsfdv c-aop3ja c-b1u9qq c-crbsvi ctduf03 c-tqu0hl cxd973x c5gp6j9 cp0kwla" data-expandable-element=""><div class="c-lc9846 cq10fwz c-rri4mx cevei02 c7l9c6s c-a4oera c-46t6vk cck0jdd cnvgvs5" data-expandable-trigger="1"><span class="c-md5l5 cybkfeg cost8u3 cx223rm ccw00ri c-b72ju">Q:&nbsp;</span><span class="c-md5l5 cybkfeg ctw4gl9 cx223rm ccw00ri">Can I wear the Vital Health Ring all day, even while sleeping?</span><div class="c-i9vfpo c-u6bap8 c-pzcuxk cuo370x c-cgp2b4 c-mb61ox c-63hydz cf4pxvt c-46t6vk c-o6hhdg"><label htmlFor="" key="">
+            <input
+              type="checkbox"
+              id=
+              value=
+              false
+            />
+            
+          </label></div></div><div class="transition-all c-lc9846 cq10fwz c-rri4mx cxpk1f6 c7l9c6s c-a4oera c-46t6vk cck0jdd cnvgvs5 cunjmuo" data-expandable-area=""><p class="cmyac1f c-d8btpc">"Text Component" - click here to edit!</p></div></div><div class="c-lc9846 cq10fwz cevei02 c-rri4mx cfvwpbu czfsfdv c-aop3ja c-b1u9qq c-crbsvi ctduf03 c-tqu0hl cxd973x c5gp6j9 cp0kwla" data-expandable-element=""><div class="c-lc9846 cq10fwz c-rri4mx cevei02 c7l9c6s c-a4oera c-46t6vk cck0jdd cnvgvs5" data-expandable-trigger="1"><span class="c-md5l5 cybkfeg cost8u3 cx223rm ccw00ri c-b72ju">Q:&nbsp;</span><span class="c-md5l5 cybkfeg ctw4gl9 cx223rm ccw00ri">What if I’m not tech-savvy? Will I still be able to use it?</span><div class="c-i9vfpo c-u6bap8 c-pzcuxk cuo370x c-cgp2b4 c-mb61ox c-63hydz cf4pxvt c-46t6vk c-o6hhdg"><label htmlFor="" key="">
+            <input
+              type="checkbox"
+              id=
+              value=
+              false
+            />
+            
+          </label></div></div><div class="transition-all c-lc9846 cq10fwz c-rri4mx cxpk1f6 c7l9c6s c-a4oera c-46t6vk cck0jdd cnvgvs5 cunjmuo" data-expandable-area=""><p class="cmyac1f c-d8btpc">"Text Component" - click here to edit!</p></div></div><div class="c-lc9846 cq10fwz cevei02 c-rri4mx cfvwpbu czfsfdv c-aop3ja c-b1u9qq c-crbsvi ctduf03 c-tqu0hl cxd973x c5gp6j9 cp0kwla" data-expandable-element=""><div class="c-lc9846 cq10fwz c-rri4mx cevei02 c7l9c6s c-a4oera c-46t6vk cck0jdd cnvgvs5" data-expandable-trigger="1"><span class="c-md5l5 cybkfeg cost8u3 cx223rm ccw00ri c-b72ju">Q:&nbsp;</span><span class="c-md5l5 cybkfeg ctw4gl9 cx223rm ccw00ri">What happens if I’m not satisfied with the product?</span><div class="c-i9vfpo c-u6bap8 c-pzcuxk cuo370x c-cgp2b4 c-mb61ox c-63hydz cf4pxvt c-46t6vk c-o6hhdg"><label htmlFor="" key="">
+            <input
+              type="checkbox"
+              id=
+              value=
+              false
+            />
+            
+          </label></div></div><div class="transition-all c-lc9846 cq10fwz c-rri4mx cxpk1f6 c7l9c6s c-a4oera c-46t6vk cck0jdd cnvgvs5 cunjmuo" data-expandable-area=""><p class="cmyac1f c-d8btpc">"Text Component" - click here to edit!</p></div></div><div class="c-lc9846 cq10fwz cevei02 c-rri4mx cfvwpbu czfsfdv c-aop3ja c-b1u9qq c-crbsvi ctduf03 c-tqu0hl cxd973x c5gp6j9 cp0kwla" data-expandable-element=""><div class="c-lc9846 cq10fwz c-rri4mx cevei02 c7l9c6s c-a4oera c-46t6vk cck0jdd cnvgvs5" data-expandable-trigger="1"><span class="c-md5l5 cybkfeg cost8u3 cx223rm ccw00ri c-b72ju">Q:&nbsp;</span><span class="c-md5l5 cybkfeg ctw4gl9 cx223rm ccw00ri">Is the Vital Health Ring compatible with my phone?</span><div class="c-i9vfpo c-u6bap8 c-pzcuxk cuo370x c-cgp2b4 c-mb61ox c-63hydz cf4pxvt c-46t6vk c-o6hhdg"><label htmlFor="" key="">
+            <input
+              type="checkbox"
+              id=
+              value=
+              false
+            />
+            
+          </label></div></div><div class="transition-all c-lc9846 cq10fwz c-rri4mx cxpk1f6 c7l9c6s c-a4oera c-46t6vk cck0jdd cnvgvs5 cunjmuo" data-expandable-area=""><p class="cmyac1f c-d8btpc">"Text Component" - click here to edit!</p></div></div><div class="c-lc9846 cq10fwz cevei02 c-rri4mx cfvwpbu czfsfdv c-aop3ja c-b1u9qq c-crbsvi ctduf03 c-tqu0hl cxd973x c5gp6j9 cp0kwla" data-expandable-element=""><div class="c-lc9846 cq10fwz c-rri4mx cevei02 c7l9c6s c-a4oera c-46t6vk cck0jdd cnvgvs5" data-expandable-trigger="1"><span class="c-md5l5 cybkfeg cost8u3 cx223rm ccw00ri c-b72ju">Q:&nbsp;</span><span class="c-md5l5 cybkfeg ctw4gl9 cx223rm ccw00ri">How long does the battery last?</span><div class="c-i9vfpo c-u6bap8 c-pzcuxk cuo370x c-cgp2b4 c-mb61ox c-63hydz cf4pxvt c-46t6vk c-o6hhdg"><label htmlFor="" key="">
+            <input
+              type="checkbox"
+              id=
+              value=
+              false
+            />
+            
+          </label></div></div><div class="transition-all c-lc9846 cq10fwz c-rri4mx cxpk1f6 c7l9c6s c-a4oera c-46t6vk cck0jdd cnvgvs5 cunjmuo" data-expandable-area=""><p class="cmyac1f c-d8btpc">"Text Component" - click here to edit!</p></div></div><div class="c-lc9846 cq10fwz cevei02 c-rri4mx cfvwpbu czfsfdv c-aop3ja c-b1u9qq c-crbsvi ctduf03 c-tqu0hl cxd973x c5gp6j9 cp0kwla" data-expandable-element=""><div class="c-lc9846 cq10fwz c-rri4mx cevei02 c7l9c6s c-a4oera c-46t6vk cck0jdd cnvgvs5" data-expandable-trigger="1"><span class="c-md5l5 cybkfeg cost8u3 cx223rm ccw00ri c-b72ju">Q:&nbsp;</span><span class="c-md5l5 cybkfeg ctw4gl9 cx223rm ccw00ri">Can I buy the Vital Health Ring in stores?</span><div class="c-i9vfpo c-u6bap8 c-pzcuxk cuo370x c-cgp2b4 c-mb61ox c-63hydz cf4pxvt c-46t6vk c-o6hhdg"><label htmlFor="" key="">
+            <input
+              type="checkbox"
+              id=
+              value=
+              false
+            />
+            
+          </label></div></div><div class="transition-all c-lc9846 cq10fwz c-rri4mx cxpk1f6 c7l9c6s c-a4oera c-46t6vk cck0jdd cnvgvs5 cunjmuo" data-expandable-area=""><p class="cmyac1f c-d8btpc">"Text Component" - click here to edit!</p></div></div></div></div></div><div class="c-lc9846 c-o6hhdg c-rri4mx cxpk1f6 c-5pdfmv c-a4oera c-i86k2d cfxwihl cnby850 ciwhsh3 cr8hj7x corctar c-mb61ox c-v76y7t c-n92bdn c-ic30jh c-lbx363 c5g4gle c-468i9h cnkzvdv c-1vttgr c-y2u18x c7e7cj7 c-6s13s8 c-w92kqn c-17s8oo cfr8k07 c6tnw1b c-wjyd2k cppen2d c-1sbp6k ctlu5ap" data-cookie-banner=""><span class="cybjsex c-b1u9qq cq10fwz c-i9vfpo c-mb8mk">We value your privacy</span><span class="c-mtr8v"><div>By clicking “Accept,” you agree to our Terms of Use and our Privacy Policy. Clicking “Accept” means you consent to the use of cookies and similar tracking technologies to, among other things, serve you relevant ads ourselves or through our third-party ad partners with whom data from cookies is shared</div></span><div class="c-lc9846 c-oaxxat c-rri4mx cevei02 c-a4oera cruvoz0 c-b1u9qq c-crbsvi c-aop3ja c-ch8uwh c-i9vfpo c-evftdq" data-cookie-btns=""><button class="c-lc9846 c-oaxxat cxpk1f6 c-rri4mx c-3n4ynq c-jaytv5 c-sc1q4l c-z1rj74 ccdkvsh c-2hf5cf cu8uuf8 cz02kxo c-63hydz c-mb4rpv c-tij0or c-evftdq"><span class="">Customize</span></button><button class="c-lc9846 c-oaxxat cxpk1f6 c-rri4mx c-3n4ynq c-jaytv5 c-sc1q4l c-z1rj74 ccdkvsh c-2hf5cf cu8uuf8 cz02kxo c-63hydz c-tij0or c-mb4rpv c-evftdq"><span class="">Accept All</span></button><button class="c-lc9846 c-oaxxat cxpk1f6 c-rri4mx c1mdae7 c-jaytv5 c-sc1q4l ccdkvsh c-2hf5cf cu8uuf8 cey0ojg c-63hydz c-z1rj74 c-evftdq"><span class="">Reject All</span></button></div></div><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s ce7mmq8 cny6ccs c-b1t86s cey0ojg ctw94h7"><img src="assets/vital-logo.webp" class="ciyr6b5 c-d7jzl0 cpf4zja cv4ctcs c-i5ddzv c-b1u9qq c-ljw5xe c7i5lnn cxcww7m" id="4" loading="lazy"/><span class="c-n92bdn cblmt4n">Terms &amp; Conditions | Privacy Policy |&nbsp;Contact Us |&nbsp;Affiliate</span><span class="c-n92bdn cblmt4n">© 2025 Vital Health Ring. All Rights Reserved.</span><div class="c-lc9846 c-oaxxat c-rri4mx cxpk1f6 c7l9c6s c-3n63zq cey0ojg c-iwzx5d c7e7cj7"><span class="c-n92bdn c-aop3ja cey0ojg c-mv17x">This agreement may be updated to reflect changes to our information practices. In the event any changes are made, we will notify&nbsp;you via email and/or post an announcement on our site. We recommend you periodically review this page for the latest information&nbsp;you via email and/or post an announcement on our site. We recommend you periodically review this page for the latest information&nbsp;on our Terms &amp; Conditions. If you do not agree to the changes made, please terminate your registration with USS by notifying USS&nbsp;immediately. You can determine when this agreement was last revised by checking the “last updated” legend at the top of this policy.</span></div></div></div></div><script src="https://stdigitalmvmtstaging001.blob.core.windows.net/libs/mvmt-latest.staging.js.min.js"></script><script src="scripts/no.js"></script><script src="scripts/pageBuilder/page/checkout/checkout.js"></script><script>document.addEventListener("DOMContentLoaded", () => {
+    setTimeout(() => {
+        const cookiesBannner = document.querySelector("[data-cookie-banner]");
+        const buttons = document
+            .querySelector("[data-cookie-btns]")
+            .querySelectorAll("button");
+        buttons.forEach((btn) =>
+            btn.addEventListener("click", () => {
+                cookiesBannner.style.display = "none";
+            })
+        );
+        console.log("TESTEEEEEE")
+    }, 5000);
+});
+</script><script>document.addEventListener("DOMContentLoaded", () => {
+  const expandableElements = Array.from(
+    document.querySelectorAll("[data-expandable-element]")
+  );
+  if (expandableElements.length === 0) return;
+
+  const shouldExpand = (checkboxDiv, checkbox) => {
+    if (Number(checkboxDiv.dataset.expandableTrigger)) {
+      return checkbox.checked;
+    }
+    return !checkbox.checked;
+  };
+
+  const toggleExpandableArea = (element, checkboxDiv, checkbox) => {
+    const elementStyle = element.style;
+    if (shouldExpand(checkboxDiv, checkbox)) {
+      const elementStyle = element.style;
+      elementStyle.paddingBlock = "1rem";
+      elementStyle.maxHeight = element.scrollHeight * 1.5 + 30 + "px";
+      elementStyle.overflow = "visible";
+    } else {
+      const elementStyle = element.style;
+      elementStyle.maxHeight = 0;
+      elementStyle.overflow = "hidden";
+      elementStyle.paddingBlock = 0;
+    }
+  };
+
+  expandableElements.forEach((expandableElement) => {
+    const element = expandableElement.querySelector(
+      "[data-expandable-area]"
+    );
+    const checkboxDiv = expandableElement.querySelector(
+      "[data-expandable-trigger]"
+    );
+    const checkbox = checkboxDiv.querySelector("input");
+    checkboxDiv.addEventListener("click", () => checkbox.click());
+
+    element.style.flexWrap = "nowrap";
+    toggleExpandableArea(element, checkboxDiv, checkbox);
+
+    checkbox.addEventListener("click", () => {
+      toggleExpandableArea(element, checkboxDiv, checkbox);
+    });
+  });
+});</script><script>function parseTimeString(timeStr) {
+    const parts = timeStr.split(":").map(Number);
+    if (parts.length === 3) {
+        const [h, m, s] = parts;
+        return h * 3600 + m * 60 + s;
+    } else if (parts.length === 2) {
+        const [m, s] = parts;
+        return m * 60 + s;
+    }
+    return 0;
+}
+
+function formatTime(seconds) {
+    const h = Math.floor(seconds / 3600);
+    const m = Math.floor((seconds % 3600) / 60);
+    const s = seconds % 60;
+    if (h > 0) {
+        return `${String(h).padStart(2, "0")}:${String(m).padStart(
+            2,
+            "0"
+        )}:${String(s).padStart(2, "0")}`;
+    } else {
+        return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+}
+
+function startFomoTimers() {
+    const timerElements = document.querySelectorAll("[data-timer]");
+
+    timerElements.forEach((el) => {
+        let timeLeft = parseTimeString(el.textContent.trim());
+
+        if (timeLeft <= 0) return;
+
+        const interval = setInterval(() => {
+            if (timeLeft <= 0) {
+                clearInterval(interval);
+                el.textContent = "00:00";
+                el.classList.add("expired"); // Optional: mark as expired
+                return;
+            }
+
+            timeLeft--;
+            el.textContent = formatTime(timeLeft);
+        }, 1000);
+    });
+}
+
+document.addEventListener("DOMContentLoaded", startFomoTimers);
+</script>
+<script type="application/json" id="page-config">
+{
+  "campaignId": "39",
+  "pageType": "Home",
+  "funnelId": "6a06fa27fb4f2a6022ec2477",
+  "locale": "US"
+}
+</script>
+
+<script>
+(function () {
+  function parseTimeString(timeStr) {
+    var parts = timeStr.split(":").map(Number);
+    if (parts.length === 3) {
+      var h = parts[0], m = parts[1], s = parts[2];
+      return h * 3600 + m * 60 + s;
+    } else if (parts.length === 2) {
+      var m = parts[0], s = parts[1];
+      return m * 60 + s;
+    }
+    return 0;
+  }
+
+  function formatTime(seconds) {
+    var h = Math.floor(seconds / 3600);
+    var m = Math.floor((seconds % 3600) / 60);
+    var s = seconds % 60;
+    var pad = function (n) { return String(n).padStart(2, "0"); };
+    if (h > 0) {
+      return pad(h) + ":" + pad(m) + ":" + pad(s);
+    }
+    return pad(m) + ":" + pad(s);
+  }
+
+  function startFomoTimers() {
+    var timerElements = document.querySelectorAll("[data-timer]:not([data-fomo-timer-init])");
+    timerElements.forEach(function (el) {
+      if (el.hasAttribute("data-fomo-timer-init")) return;
+      var timeLeft = parseTimeString(el.textContent.trim());
+      if (timeLeft <= 0) return;
+      el.setAttribute("data-fomo-timer-init", "");
+      var interval = setInterval(function () {
+        if (timeLeft <= 0) {
+          clearInterval(interval);
+          el.textContent = "00:00";
+          el.classList.add("expired");
+          return;
+        }
+        timeLeft--;
+        el.textContent = formatTime(timeLeft);
+      }, 1000);
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", startFomoTimers);
+})();
+</script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      setTimeout(() => {
+        const cookiesBanner = document.querySelector("[data-cookie-banner]");
+        const cookieAcceptButton = document.querySelector("[data-cookie-accept-button]");
+        const cookieRejectButton = document.querySelector("[data-cookie-reject-button]");
+
+        if (!(cookiesBanner && cookieAcceptButton && cookieRejectButton)) return;
+
+        const cookieDependentScripts = [];
+        const cookiesAnswer = sessionStorage.getItem("cookiesAnswer");
+
+        if (cookiesAnswer === "accepted" || cookiesAnswer === "rejected") {
+          cookiesBanner.style.display = "none";
+          injectTrackingScripts();
+        } else {
+          cookiesBanner.style.display = "flex";
+        }
+
+        cookieAcceptButton.addEventListener("click", () => {
+          sessionStorage.setItem("cookiesAnswer", "accepted");
+          cookiesBanner.style.display = "none";
+          if (cookieDependentScripts.length > 0) injectTrackingScripts()
+        });
+
+        cookieRejectButton.addEventListener("click", () => {
+          sessionStorage.setItem("cookiesAnswer", "rejected");
+          cookiesBanner.style.display = "none";
+        });
+
+        function injectTrackingScripts() {
+          cookieDependentScripts.forEach((script) => {
+            if (script.src) {
+              const scriptElement = document.createElement("script");
+              scriptElement.src = script.src;
+              scriptElement.async = true;
+              document.head.appendChild(scriptElement);
+            } else if (script.text) {
+              const scriptElement = document.createElement("script")
+              scriptElement.innerHTML = script.text;
+              document.head.appendChild(scriptElement);
+            }
+          })
+        }
+      }, 500);
+    });
+  </script>
+  </body></html>
